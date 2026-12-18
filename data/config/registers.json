@@ -1,0 +1,27 @@
+{
+  "tec": {
+    "about": "NESO Transmission Entry Capacity register. Rows are matched to each atlas when the host is SPT and a keyword appears in the project name or connection site.",
+    "datastore_dump": "https://api.neso.energy/datastore/dump/17becbab-e3e8-473f-b303-3806f43a6a10",
+    "datapackage": "https://api.neso.energy/api/3/action/datapackage_show?id=transmission-entry-capacity-tec-register",
+    "host": "SPT",
+    "sites": {
+      "fife": ["glenniston", "mossmorran", "mossmoran", "loch gelly", "lochgelly", "kirkcaldy", "little raith", "cowdenbeath", "burntisland", "auchtertool", "westfield"],
+      "north-lanarkshire": ["newarthill", "wishaw", "motherwell", "craigneuk", "ravenscraig", "coatbridge", "airdrie", "cumbernauld", "shotts", "bellshill", "chapelhall", "carfin", "drumshangie", "plains"]
+    }
+  },
+  "spd": {
+    "about": "SP Energy Networks NDP Network Scenario Headroom Report (SPD), demand headroom at primary substations. Pages show only derived years and percentages.",
+    "export": "https://spenergynetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/spd-nshr-data-workbook/exports/csv?delimiter=%2C&use_labels=true",
+    "enabled": false,
+    "enabled_note": "Set to true once SPEN's licence terms allow republication, and add the SPEN_API_KEY repository secret.",
+    "threshold_mw": 0.5,
+    "base_year": 2026,
+    "end_year": 2049,
+    "ht_only_before": 2035,
+    "scenarios": ["HT", "EE", "HE"],
+    "aliases": {"CALAIS 1": "CALAIS A1", "CALAIS 2": "CALAIS A2"},
+    "spd_files": ["fife/spd", "north-lanarkshire/spd"],
+    "local_file": "shared/local",
+    "national_file": "scotland/national"
+  }
+}

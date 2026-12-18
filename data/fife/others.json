@@ -1,0 +1,29 @@
+[
+ {
+  "name": "Cato, Fife",
+  "mw": 600,
+  "k": "claimed",
+  "status": "planning",
+  "src": [
+   "dcr_cato"
+  ]
+ },
+ {
+  "name": "Rufus, East Ayrshire",
+  "mw": 540,
+  "k": "claimed",
+  "status": "planning",
+  "src": [
+   "dcr_stoics"
+  ]
+ },
+ {
+  "name": "Aurelius, North Lanarkshire",
+  "mw": 400,
+  "k": "claimed",
+  "status": "planning",
+  "src": [
+   "dcr_stoics"
+  ]
+ }
+]

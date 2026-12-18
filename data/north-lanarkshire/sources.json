@@ -1,0 +1,110 @@
+{
+ "stv_rav": {
+  "t": "STV News: Ravenscraig 160-acre AI data bank and battery store planned",
+  "u": "https://news.stv.tv/west-central/ravenscraig-160-acre-ai-data-bank-and-battery-store-planned-for-former-steelworks"
+ },
+ "pan_rav": {
+  "t": "Public Notice Portal: Apatura DC Project 2 Ltd pre-application notice, Ravenscraig (550 MW)",
+  "u": "https://publicnoticeportal.uk/notice/other/68d334da6dee35736ee32f36"
+ },
+ "bdaily_rav": {
+  "t": "Bdaily: Plans revealed for Ravenscraig AI campus (650 MW BESS)",
+  "u": "https://www.bdaily.co.uk/articles/2025/10/07/plans-revealed-for-ravenscraig-ai-campus"
+ },
+ "dcr_dv4": {
+  "t": "Data Centre Review: DataVita submits £850m DV4 plans in Scotland’s first AI Growth Zone",
+  "u": "https://datacentrereview.com/?p=90516"
+ },
+ "scot_dv4": {
+  "t": "The Scotsman: plans submitted for 85-foot tall Lanarkshire facility",
+  "u": "https://www.scotsman.com/business/not-all-data-centres-are-the-same-plans-submitted-for-85-foot-tall-lanarkshire-facility-8955343"
+ },
+ "itb_dv4": {
+  "t": "IT Brief: DataVita invites Greens to Chapelhall data centre tour (DV4 at Lancaster Avenue)",
+  "u": "https://itbrief.co.uk/story/datavita-invites-greens-to-chapelhall-data-centre-tour"
+ },
+ "bax_dv4": {
+  "t": "Baxtel: DataVita DV4 listing (24 acres, planned PUE 1.25)",
+  "u": "https://baxtel.com/data-center/datavita-dv4"
+ },
+ "npm_dv": {
+  "t": "New Project Media: DataVita DV3 approval; DV1 24 MW, PUE 1.15, consent to 40 MW",
+  "u": "https://newprojectmedia.com/?p=16812"
+ },
+ "cms_aigz": {
+  "t": "CMS: Scotland’s AI Data Centre Surge (AI Growth Zone, up to 500 MW)",
+  "u": "https://cms.law/en/gbr/publication/scotland-s-ai-data-centre-surge"
+ },
+ "digit_aigz": {
+  "t": "DIGIT: DataVita submits plans for third data centre in AI Growth Zone (£543m community fund)",
+  "u": "https://digit.fyi/datavita-submits-plans-for-its-third-data-centre-in-ai-growth-zone"
+ },
+ "pan_aur": {
+  "t": "Public Notice Portal: ILI Aurelius Ltd public exhibition, North Lanrigg, Carlisle Road",
+  "u": "https://publicnoticeportal.uk/notice/planning/68e645be08c158eed4faed2a"
+ },
+ "dcm_aur": {
+  "t": "DataCenterMap: Aurelius Data Centre Campus listing (400 MW)",
+  "u": "https://www.datacentermap.com/united-kingdom/glasgow/aurelius-data-centre-campus/"
+ },
+ "bax_aur": {
+  "t": "Baxtel: ILI Group Aurelius Campus (coordinates)",
+  "u": "https://baxtel.com/campus/ili-group-aurelius-campus"
+ },
+ "pet_newhouse": {
+  "t": "Change.org: Newhouse/Hareshaw proposed data centres and battery storage (objectors’ petition)",
+  "u": "https://www.change.org/p/newhouse-hareshaw-proposed-data-centres-and-battery-energy-storage-systems"
+ },
+ "shep_ea": {
+  "t": "Shepherd: Digital/Data Centre & Manufacturing Campus, East Airdrie (PAN 24/01025/PAN, 500 MW grid application)",
+  "u": "https://www.shepherd.co.uk/property/digital-and-manufacturing-campus-east-airdrie/"
+ },
+ "rs_pipe": {
+  "t": "Resultsense: Scotland hyperscale pipeline 6,000 MW (Sept 2026)",
+  "u": "https://www.resultsense.com/news/2026-09-08-scotland-hyperscale-pipeline-6000mw/"
+ },
+ "rs_aprs": {
+  "t": "Resultsense: APRS on Scotland’s green data centre policy (6.2 GW ≈ 1.5× winter peak)",
+  "u": "https://www.resultsense.com/news/2026-05-25-scotland-green-datacentres-ai-emissions/"
+ },
+ "sepa": {
+  "t": "SEPA: October 2025 water scarcity report, east–west divide",
+  "u": "https://beta.sepa.scot/news/2025/sepa-s-first-water-scarcity-report-for-october-highlights-persistent-pressures-in-scotland-s-north-and-east"
+ },
+ "sg_hn": {
+  "t": "Scottish Government: Heat Networks Delivery Plan Review Report 2026",
+  "u": "https://www.gov.scot/publications/heat-networks-delivery-plan-review-report-2026/"
+ },
+ "se_heat": {
+  "t": "Scottish Enterprise: Waste Heat from Data Centres, A Strategic Review for Scotland (2026)",
+  "u": "https://www.scottish-enterprise.com/insights-and-events/research-evaluation-and-insight/2026/waste-heat-from-data-centres-a-strategic-review-for-scotland"
+ },
+ "spen": {
+  "t": "SP Energy Networks: capacity heat maps (Open Data Portal)",
+  "u": "https://www.spenergynetworks.co.uk/pages/sp_manweb_heat_maps.aspx"
+ },
+ "geo": {
+  "t": "UK-GeoJSON project: Scottish local authority boundaries (ONS 2013)",
+  "u": "https://github.com/martinjc/UK-GeoJSON"
+ },
+ "spd_nshr": {
+  "t": "SP Energy Networks: NDP Part 2 Network Scenario Headroom Report SPD (downloaded 19 Nov 2026)",
+  "u": "https://spenergynetworks.opendatasoft.com/explore/assets/spd-nshr-data-workbook/"
+ },
+ "spd_poly": {
+  "t": "SP Energy Networks: NDP SPD Primary Substation Polygons (downloaded 19 Nov 2026)",
+  "u": "https://spenergynetworks.opendatasoft.com/explore/"
+ },
+ "npf4": {
+  "t": "Scottish Government: Planning guidance on biodiversity (NPF4 Policy 3)",
+  "u": "https://www.gov.scot/publications/scottish-government-planning-guidance-biodiversity/pages/4/"
+ },
+ "ns_metric": {
+  "t": "NatureScot: Scottish Planning Biodiversity Metric",
+  "u": "https://www.nature.scot/professional-advice/planning-and-development/planning-and-development-advice/scottish-planning-biodiversity-metric"
+ },
+ "neso_tec": {
+  "t": "NESO: Transmission Entry Capacity (TEC) register (NESO Open Data Licence), refreshed weekly by this site",
+  "u": "https://www.neso.energy/data-portal/transmission-entry-capacity-tec-register"
+ }
+}

@@ -1,0 +1,39 @@
+name: Update registers
+
+# Weekly refresh of the NESO TEC register (and SPEN headroom once enabled).
+# Commits straight to main only when the data actually changed.
+on:
+  schedule:
+    - cron: "17 5 * * 1"   # Mondays 05:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch registers and rebuild pages
+        env:
+          SPEN_API_KEY: ${{ secrets.SPEN_API_KEY }}
+        run: python scripts/update_registers.py
+      - name: Commit if anything changed
+        run: |
+          if git diff --quiet; then
+            echo "No changes." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "atlas-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data fife north-lanarkshire scotland
+          git commit -m "Weekly register update $(date -u +%Y-%m-%d)"
+          git push

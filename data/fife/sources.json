@@ -1,0 +1,138 @@
+{
+ "os_t50": {
+  "t": "Ordnance Survey: OS Terrain 50 (open data, tiles NT18, NT19, NT28, NT29)",
+  "u": "https://www.ordnancesurvey.co.uk/products/os-terrain-50"
+ },
+ "ztv_png": {
+  "t": "Extended visibility map for Cato, both height cases (image to download and share)",
+  "u": "cato_ztv_extended.png"
+ },
+ "pn_cato": {
+  "t": "Public Notice Portal: ILI Cato Ltd public exhibition, land north of Camilla Road, Gleniston, Auchtertool (2025)",
+  "u": "https://publicnoticeportal.uk/notice/planning/67f711c48815fd07231fd819"
+ },
+ "ili_cons": {
+  "t": "ILI Group: Cato Data Centre Project consultation page",
+  "u": "https://meetings.ili-energy.com/?p=3123"
+ },
+ "dcr_cato": {
+  "t": "Data Centre Review: ILI Group submits plans for £5bn Fife AI data centre (June 2026)",
+  "u": "https://datacentrereview.com/2026/06/ili-group-submits-plans-for-5bn-fife-ai-data-centre/"
+ },
+ "itb_cato": {
+  "t": "IT Brief: ILI Group seeks approval for £5bn Fife data centre",
+  "u": "https://itbrief.co.uk/story/ili-group-seeks-approval-for-gbp-5bn-fife-data-centre"
+ },
+ "scn_cato": {
+  "t": "Scottish Construction Now: Plans lodged for Fife data centre (120 permanent jobs)",
+  "u": "https://www.scottishconstructionnow.com/articles/plans-lodged-for-fife-data-centre"
+ },
+ "dcd_cato": {
+  "t": "DatacenterDynamics: ILI files to develop 600MW Stoic data center in Fife",
+  "u": "https://www.datacenterdynamics.com/en/news/ili-files-to-develop-600mw-stoic-data-center-in-fife-scotland/"
+ },
+ "dcr_obj": {
+  "t": "Data Centre Review: More than 1,200 objections lodged against £5bn Fife data centre (July 2026)",
+  "u": "https://datacentrereview.com/2026/07/more-than-1200-objections-lodged-against-5bn-fife-data-centre/"
+ },
+ "tr_cato": {
+  "t": "TechRadar: Auchtertool proposal meets huge opposition (1,600+ objections, 170+ acres)",
+  "u": "https://techradar.com/pro/worlds-second-biggest-data-center-proposed-in-scotland-meets-huge-opposition-and-its-part-of-a-wider-trend-across-the-united-kingdom"
+ },
+ "nat_cato": {
+  "t": "The National (via inkl): Real concerns in village as community rallies against data centre plans",
+  "u": "https://www.inkl.com/news/real-concerns-in-village-as-community-rallies-against-huge-ai-data-centre-plans"
+ },
+ "lbc_cato": {
+  "t": "LBC: Fury over plans to build supersized AI data centre beside tiny Scottish village",
+  "u": "https://www.lbc.co.uk/article/fury-plans-supersized-ai-data-centre-5HjdbBk_2/"
+ },
+ "rs_cato": {
+  "t": "Resultsense: Fife village opposes 600MW AI datacentre (wildlife site, castle ruins)",
+  "u": "https://www.resultsense.com/news/2026-05-28-fife-ai-datacentre-community-opposition/"
+ },
+ "rs_cato2": {
+  "t": "Resultsense: Fife village fights 600MW AI data centre on its doorstep (60 ha)",
+  "u": "https://www.resultsense.com/news/2026-06-26-fife-village-ai-data-centre/"
+ },
+ "pet_ref": {
+  "t": "Change.org petition update quoting application reference 26/01243/PPP",
+  "u": "https://www.change.org/p/stop-development-of-mega-data-centre-wester-hermiston-edinburgh/u/34879977"
+ },
+ "sg_dir": {
+  "t": "Scottish Government: Data centre planning direction, including EIA direction for Auchtertool (17 Aug 2026)",
+  "u": "https://www.gov.scot/news/data-centre-planning-direction/"
+ },
+ "dcr_stoics": {
+  "t": "Data Centre Review: Rufus 540 MW (East Ayrshire), Aurelius 400 MW (North Lanarkshire)",
+  "u": "https://datacentrereview.com/2026/06/ili-group-submits-plans-for-5bn-fife-ai-data-centre/"
+ },
+ "rs_pipe": {
+  "t": "Resultsense: Scotland hyperscale pipeline 6,000 MW across 24 proposals (Sept 2026)",
+  "u": "https://www.resultsense.com/news/2026-09-08-scotland-hyperscale-pipeline-6000mw/"
+ },
+ "rs_aprs": {
+  "t": "Resultsense: APRS on Scotland’s green data centre policy (6.2 GW ≈ 1.5× winter peak)",
+  "u": "https://www.resultsense.com/news/2026-05-25-scotland-green-datacentres-ai-emissions/"
+ },
+ "sg_hn24": {
+  "t": "Scottish Government: Heat Networks Delivery Plan review report 2024 (Fife LHEES potential zones)",
+  "u": "https://www.gov.scot/publications/heat-networks-delivery-plan-review-report-2024/pages/7/"
+ },
+ "sg_hn": {
+  "t": "Scottish Government: Heat Networks Delivery Plan Review Report 2026",
+  "u": "https://www.gov.scot/publications/heat-networks-delivery-plan-review-report-2026/"
+ },
+ "se_heat": {
+  "t": "Scottish Enterprise: Waste Heat from Data Centres, A Strategic Review for Scotland (2026)",
+  "u": "https://www.scottish-enterprise.com/insights-and-events/research-evaluation-and-insight/2026/waste-heat-from-data-centres-a-strategic-review-for-scotland"
+ },
+ "sepa": {
+  "t": "SEPA: October 2025 water scarcity report, east–west divide",
+  "u": "https://beta.sepa.scot/news/2025/sepa-s-first-water-scarcity-report-for-october-highlights-persistent-pressures-in-scotland-s-north-and-east"
+ },
+ "sepa26": {
+  "t": "SEPA: temporary abstraction restrictions extended; East Neuk and North Fife approaching Significant Scarcity (July 2026)",
+  "u": "https://beta.sepa.scot/news/2026/sepa-extend-temporary-water-abstraction-restrictions-as-dry-conditions-continue/"
+ },
+ "spen": {
+  "t": "SP Energy Networks: capacity heat maps (Open Data Portal)",
+  "u": "https://www.spenergynetworks.co.uk/pages/sp_manweb_heat_maps.aspx"
+ },
+ "geo": {
+  "t": "UK-GeoJSON project: Scottish local authority boundaries (ONS 2013)",
+  "u": "https://github.com/martinjc/UK-GeoJSON"
+ },
+ "npf4": {
+  "t": "Scottish Government: Planning guidance on biodiversity (NPF4 Policy 3)",
+  "u": "https://www.gov.scot/publications/scottish-government-planning-guidance-biodiversity/pages/4/"
+ },
+ "ns_metric": {
+  "t": "NatureScot: Scottish Planning Biodiversity Metric",
+  "u": "https://www.nature.scot/professional-advice/planning-and-development/planning-and-development-advice/scottish-planning-biodiversity-metric"
+ },
+ "dcr_water": {
+  "t": "Data Centre Review: ILI says Cato would use about 34,000 m³ of water a year; community benefit fund proposed",
+  "u": "https://datacentrereview.com/?p=89891"
+ },
+ "nfu": {
+  "t": "Farmers Weekly: NFU Scotland raises concerns over Fife AI data centre (farmland; application submitted 25 May 2026)",
+  "u": "https://www.fwi.co.uk/news/nfu-scotland-raises-concerns-over-fife-ai-data-centre"
+ },
+ "fife_eia": {
+  "t": "Fife Council: Environmental Impact Assessment required for proposed Auchtertool data centre",
+  "u": "https://www.fife.gov.uk/news/2026/environmental-impact-assessment-required-for-proposed-auchtertool-data-centre"
+ },
+ "spd_nshr": {
+  "t": "SP Energy Networks: NDP Part 2 Network Scenario Headroom Report SPD (downloaded 19 Nov 2026)",
+  "u": "https://spenergynetworks.opendatasoft.com/explore/assets/spd-nshr-data-workbook/"
+ },
+ "spd_poly": {
+  "t": "SP Energy Networks: NDP SPD Primary Substation Polygons (downloaded 19 Nov 2026)",
+  "u": "https://spenergynetworks.opendatasoft.com/explore/"
+ },
+ "neso_tec": {
+  "t": "NESO: Transmission Entry Capacity (TEC) register (NESO Open Data Licence), refreshed weekly by this site",
+  "u": "https://www.neso.energy/data-portal/transmission-entry-capacity-tec-register"
+ }
+}

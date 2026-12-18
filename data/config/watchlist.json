@@ -1,0 +1,23 @@
+{
+  "about": "What the weekly planning scan checks. Edit this file to add or remove items.",
+  "applications": [
+    {
+      "proposal": "cato",
+      "council": "Fife Council",
+      "reference": "26/01243/PPP",
+      "portal": "https://planning.fife.gov.uk/online/",
+      "watch_for": "decision, EIA scoping or EIA report submission, revised documents, ecology or biodiversity metric figures, landscape and visual (ZTV) material, consultee responses from SEPA, NatureScot, Scottish Water, objection counts"
+    }
+  ],
+  "councils": ["Fife Council", "North Lanarkshire Council"],
+  "national_topics": [
+    "new data centre planning applications, proposal of application notices (PAN) or EIA screening/scoping requests anywhere in Scotland",
+    "Scottish Government AI Growth Zone announcements and Scottish Ministers' call-ins or directions on data centres",
+    "status changes for proposals already in data/scotland/register.json (approved, refused, withdrawn, appealed, construction started, operating)",
+    "published capacity (MW), water, heat reuse or community benefit figures for tracked proposals"
+  ],
+  "known_issues_to_resolve": [
+    "East Airdrie in the North Lanarkshire atlas is probably Apatura's Plains (Drumshangie) site, 500 MW",
+    "DV4 is reported at 100-125 MW within the AI Growth Zone's 500 MW"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+ "updated": "2026-12-18",
+ "planning": {
+  "checked": "2026-11-06"
+ },
+ "tec": {
+  "checked": "2026-12-18",
+  "rows": 2188,
+  "via": "local file",
+  "register_date": "2026-11-16"
+ },
+ "spd": {
+  "checked": "2026-12-18",
+  "source": "SPEN NSHR SPD export supplied manually"
+ }
+}

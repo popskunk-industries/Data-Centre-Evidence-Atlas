@@ -1,0 +1,80 @@
+[
+ {
+  "name": "Motherwell 400MW BESS (Formerly Castlehill BESS)",
+  "customer": "SPV GPC 3 Ltd",
+  "site": "Newarthill 275 kV Substation",
+  "status": "Scoping",
+  "mw": 400.0,
+  "connected_mw": 0,
+  "effective": "30/04/2035",
+  "plant": "Demand, Energy Storage System",
+  "gate": "",
+  "agreement": "Direct Connection",
+  "id": "PRO-003500"
+ },
+ {
+  "name": "Newarthill Energy Park",
+  "customer": "Dalzell (Newarthill) Ltd",
+  "site": "Newarthill Energy Park 275kV Substation",
+  "status": "Scoping",
+  "mw": 300.0,
+  "connected_mw": 0,
+  "effective": "31/10/2029",
+  "plant": "Energy Storage System",
+  "gate": "2",
+  "agreement": "Direct Connection",
+  "id": "PRO-002532"
+ },
+ {
+  "name": "Craigneuk 250MW BESS",
+  "customer": "Apatura Project 23 Ltd",
+  "site": "Craigneuk 250MW BESS 275kV Substation",
+  "status": "Scoping",
+  "mw": 250.0,
+  "connected_mw": 0,
+  "effective": "31/10/2034",
+  "plant": "Demand, Energy Storage System",
+  "gate": "",
+  "agreement": "Direct Connection",
+  "id": "PRO-003579"
+ },
+ {
+  "name": "AGS Coatbridge",
+  "customer": "Advance Grid Solutions Limited",
+  "site": "Coatbridge GSP",
+  "status": "Scoping",
+  "mw": 60.0,
+  "connected_mw": 0,
+  "effective": "30/04/2033",
+  "plant": "Energy Storage System",
+  "gate": "1",
+  "agreement": "Embedded",
+  "id": "PRO-004544"
+ },
+ {
+  "name": "Wishaw Energy Storage Facility",
+  "customer": "ZENOBE WISHAW LIMITED",
+  "site": "Wishaw 400/275kV",
+  "status": "Built",
+  "mw": 49.95,
+  "connected_mw": 49.95,
+  "effective": "",
+  "plant": "Energy Storage System",
+  "gate": "",
+  "agreement": "Direct Connection",
+  "id": "PRO-001433"
+ },
+ {
+  "name": "Greengairs East Wind Farm",
+  "customer": "GREENGAIRS EAST WIND FARM LIMITED",
+  "site": "Cumbernauld 132/33kV",
+  "status": "Built",
+  "mw": 42.64,
+  "connected_mw": 42.64,
+  "effective": "",
+  "plant": "Wind Onshore",
+  "gate": "",
+  "agreement": "Embedded",
+  "id": "PRO-000880"
+ }
+]
