@@ -80,7 +80,9 @@ def update_tec(local=None):
             hits.append({
                 "name": r["project_name"], "customer": r.get("customer_name", ""),
                 "site": r.get("connection_site", ""), "status": r.get("project_status", ""),
-                "mw": num(r.get("cumulative_total_capacity_mw")) or 0,
+                # Per-phase MW. Phased projects have one row per phase and the cumulative column
+                # repeats earlier phases, so summing it would double-count.
+                "mw": (num(r.get("mw_connected")) or 0) + (num(r.get("mw_increase_decrease")) or 0),
                 "connected_mw": num(r.get("mw_connected")) or 0,
                 "effective": r.get("mw_effective_from", ""), "plant": r.get("plant_type", "").replace(";", ", "),
                 "gate": r.get("gate", ""), "agreement": r.get("agreement_type", ""), "id": r.get("project_number", ""),
