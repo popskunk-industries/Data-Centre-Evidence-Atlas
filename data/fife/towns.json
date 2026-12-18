@@ -1,0 +1,146 @@
+[
+ {
+  "name": "Dunfermline",
+  "lat": 56.072,
+  "lon": -3.452,
+  "pop": 54000,
+  "hnz": true,
+  "gwh": 294.5454545454545
+ },
+ {
+  "name": "Kirkcaldy",
+  "lat": 56.111,
+  "lon": -3.159,
+  "pop": 50000,
+  "hnz": true,
+  "gwh": 272.7272727272727
+ },
+ {
+  "name": "Glenrothes",
+  "lat": 56.195,
+  "lon": -3.172,
+  "pop": 39000,
+  "hnz": true,
+  "gwh": 212.72727272727272
+ },
+ {
+  "name": "St Andrews",
+  "lat": 56.34,
+  "lon": -2.796,
+  "pop": 17000,
+  "hnz": false,
+  "gwh": 92.72727272727272
+ },
+ {
+  "name": "Rosyth",
+  "lat": 56.044,
+  "lon": -3.427,
+  "pop": 13000,
+  "hnz": true,
+  "gwh": 70.9090909090909
+ },
+ {
+  "name": "Cowdenbeath",
+  "lat": 56.111,
+  "lon": -3.343,
+  "pop": 12000,
+  "hnz": false,
+  "gwh": 65.45454545454545
+ },
+ {
+  "name": "Methil",
+  "lat": 56.184,
+  "lon": -3.022,
+  "pop": 11000,
+  "hnz": false,
+  "gwh": 60
+ },
+ {
+  "name": "Dalgety Bay",
+  "lat": 56.042,
+  "lon": -3.367,
+  "pop": 10000,
+  "hnz": false,
+  "gwh": 54.54545454545455
+ },
+ {
+  "name": "Leven",
+  "lat": 56.195,
+  "lon": -2.993,
+  "pop": 9000,
+  "hnz": false,
+  "gwh": 49.090909090909086
+ },
+ {
+  "name": "Cupar",
+  "lat": 56.32,
+  "lon": -3.01,
+  "pop": 9000,
+  "hnz": false,
+  "gwh": 49.090909090909086
+ },
+ {
+  "name": "Lochgelly",
+  "lat": 56.135,
+  "lon": -3.311,
+  "pop": 7000,
+  "hnz": false,
+  "gwh": 38.18181818181818
+ },
+ {
+  "name": "Burntisland",
+  "lat": 56.06,
+  "lon": -3.234,
+  "pop": 6300,
+  "hnz": false,
+  "gwh": 34.36363636363636
+ },
+ {
+  "name": "Kelty",
+  "lat": 56.133,
+  "lon": -3.385,
+  "pop": 6000,
+  "hnz": false,
+  "gwh": 32.72727272727273
+ },
+ {
+  "name": "Cardenden",
+  "lat": 56.141,
+  "lon": -3.262,
+  "pop": 5000,
+  "hnz": false,
+  "gwh": 27.272727272727273
+ },
+ {
+  "name": "Inverkeithing",
+  "lat": 56.032,
+  "lon": -3.397,
+  "pop": 4500,
+  "hnz": false,
+  "gwh": 24.545454545454543
+ },
+ {
+  "name": "Kinghorn",
+  "lat": 56.069,
+  "lon": -3.174,
+  "pop": 2900,
+  "hnz": false,
+  "gwh": 15.818181818181817
+ },
+ {
+  "name": "Aberdour",
+  "lat": 56.055,
+  "lon": -3.3,
+  "pop": 1700,
+  "hnz": false,
+  "gwh": 9.272727272727272
+ },
+ {
+  "name": "Auchtertool",
+  "lat": 56.093,
+  "lon": -3.248,
+  "pop": 400,
+  "hnz": false,
+  "gwh": 2.181818181818182
+ }
+]

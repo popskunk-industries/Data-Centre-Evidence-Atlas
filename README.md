@@ -11,7 +11,13 @@ A Popskunk Industries proof of concept: open, Scotland-specific evidence on wher
 | `/north-lanarkshire/` | North Lanarkshire pilot |
 | `/scotland/` | National hexagon siting screen |
 
-Each page is a single self-contained HTML file. D3 v7 loads from cdnjs; there is no build step and no server.
+Each published page is a single self-contained HTML file built from `templates/` and `data/` by `scripts/build.py`. D3 v7 loads from cdnjs; there is no server. To change any content, edit `data/` and rebuild — see [DATA.md](DATA.md).
+
+## Keeping it up to date
+
+- **Weekly register update (automatic).** The *Update registers* GitHub Action runs every Monday. It fetches NESO's TEC register (and SPEN headroom once enabled), rebuilds the pages and commits only if something changed. Run it any time from the Actions tab → *Update registers* → *Run workflow*.
+- **Weekly planning scan (reviewed).** A scheduled Claude task checks the planning applications and topics in `data/config/watchlist.json`, edits the data with sources and evidence tags, and opens a pull request. Nothing goes live until the pull request is merged.
+- **Build check.** Every pull request is checked to make sure the pages match the data.
 
 ## Publishing on GitHub Pages
 
@@ -19,8 +25,6 @@ Each page is a single self-contained HTML file. D3 v7 loads from cdnjs; there is
 2. Settings → Pages → Deploy from a branch → `main`, `/ (root)`.
 3. The site appears at `https://<account>.github.io/<repository>/`.
 4. Optional: add a `CNAME` file containing your domain and point a DNS CNAME record at `<account>.github.io`.
-
-After step 3, update the "Open an issue" link in the footer of `index.html` to your repository's Issues page.
 
 ## Evidence tags
 
@@ -36,6 +40,7 @@ There is no composite score.
 - Council boundaries: ONS, via UK-GeoJSON (Open Government Licence v3.0)
 - Terrain for the visibility map: OS Terrain 50 (Open Government Licence v3.0). Contains OS data © Crown copyright and database right 2026.
 - Distribution network headroom: SP Energy Networks NDP Network Scenario Headroom Report (SPD). **Licence terms to be confirmed before wide publication.** Pages show only derived years and percentages, not raw MW.
+- Transmission projects: NESO Transmission Entry Capacity register (NESO Open Data Licence).
 - Proposal facts: public reporting and planning documents, cited on each page.
 
 See `LICENSE.md` for the terms covering the code and analysis.

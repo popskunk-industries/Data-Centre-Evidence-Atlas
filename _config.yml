@@ -1,0 +1,6 @@
+# GitHub Pages settings: publish the pages and data, not the build machinery.
+exclude:
+  - templates
+  - scripts
+  - .github
+  - DATA.md

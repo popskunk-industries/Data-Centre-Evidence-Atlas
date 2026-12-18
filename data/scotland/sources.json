@@ -1,0 +1,66 @@
+{
+ "aprs": {
+  "t": "APRS: Data centre map, hyperscale sites in Scotland (updated 13 Aug 2026)",
+  "u": "https://aprs.scot/data-centre-map/"
+ },
+ "scot": {
+  "t": "The Scotsman: AI data centres, where could the new hyperscale hubs be opened? (Sept 2026)",
+  "u": "https://www.scotsman.com/news/politics/ai-data-centres-where-could-the-new-hyperscale-hubs-be-opened-8972191"
+ },
+ "rs_pipe": {
+  "t": "Resultsense: Scotland hyperscale pipeline 6,000 MW across 24 proposals (Sept 2026)",
+  "u": "https://www.resultsense.com/news/2026-09-08-scotland-hyperscale-pipeline-6000mw/"
+ },
+ "geonames": {
+  "t": "GeoNames settlements via the all-the-cities package (CC BY 4.0)",
+  "u": "https://www.npmjs.com/package/all-the-cities"
+ },
+ "geo": {
+  "t": "UK-GeoJSON project: Scottish local authority boundaries (ONS 2013)",
+  "u": "https://github.com/martinjc/UK-GeoJSON"
+ },
+ "hostscot": {
+  "t": "Host in Scotland: Data Centre Site Selection Report (20 sites)",
+  "u": "https://www.scottishconstructionnow.com/articles/report-identifies-new-opportunities-for-data-centres-in-scotland"
+ },
+ "mdpi": {
+  "t": "Land (MDPI): GIS multi-criteria screening of data centre regions in the UK (2026)",
+  "u": "https://mdpi-res.com/d_attachment/land/land-15-00516/article_deploy/land-15-00516.pdf"
+ },
+ "se_heat": {
+  "t": "Scottish Enterprise: Waste Heat from Data Centres, A Strategic Review for Scotland (2026)",
+  "u": "https://www.scottish-enterprise.com/insights-and-events/research-evaluation-and-insight/2026/waste-heat-from-data-centres-a-strategic-review-for-scotland"
+ },
+ "sg_hn": {
+  "t": "Scottish Government: Heat Networks Delivery Plan Review Report 2026 (300+ potential zones)",
+  "u": "https://www.gov.scot/publications/heat-networks-delivery-plan-review-report-2026/"
+ },
+ "cms": {
+  "t": "CMS: Scotland’s first AI Growth Zone (energy bill discounts linked to grid-constraint savings)",
+  "u": "https://cms.law/en/gbr/legal-updates/scotland-s-first-ai-growth-zone-announced-a-new-era-for-data-centre-development-in-scotland"
+ },
+ "spd": {
+  "t": "SP Energy Networks: NDP Part 2 Network Scenario Headroom Report SPD (downloaded 19 Nov 2026)",
+  "u": "https://spenergynetworks.opendatasoft.com/explore/assets/spd-nshr-data-workbook/"
+ },
+ "spd_poly": {
+  "t": "SP Energy Networks: NDP SPD Primary Substation Polygons (downloaded 19 Nov 2026)",
+  "u": "https://spenergynetworks.opendatasoft.com/explore/"
+ },
+ "ssen": {
+  "t": "SSEN Distribution: Generation availability and network capacity",
+  "u": "https://data.ssen.co.uk/@ssen-distribution/generation-availability-and-network-capacity"
+ },
+ "sepa": {
+  "t": "SEPA: water scarcity reports, east–west divide",
+  "u": "https://beta.sepa.scot/news/2025/sepa-s-first-water-scarcity-report-for-october-highlights-persistent-pressures-in-scotland-s-north-and-east"
+ },
+ "npf4": {
+  "t": "Scottish Government: Planning guidance on biodiversity (NPF4 Policy 3)",
+  "u": "https://www.gov.scot/publications/scottish-government-planning-guidance-biodiversity/pages/4/"
+ },
+ "sg_dir": {
+  "t": "Scottish Government: Data centre planning direction (Aug 2026)",
+  "u": "https://www.gov.scot/news/data-centre-planning-direction/"
+ }
+}

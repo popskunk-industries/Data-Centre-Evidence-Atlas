@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Centre Evidence Atlas: Scotland siting screen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f6f5f2; --surface:#fcfcfb; --surface-2:#f0efec; --line:#dddcd6; --line-strong:#b9b8b0;
+  --ink:#0b0b0b; --ink-2:#52514e; --ink-3:#7a7972;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a;
+  --seq1:#cde2fb; --seq2:#9ec5f4; --seq3:#5598e7; --seq4:#256abf; --seq5:#104281;
+  --good:#0ca30c; --warning:#fab219; --critical:#d03b3b; --unknown:#8a8982;
+  --land:#ecebe6; --water:#e3ebf3; --nodata:#e6e5e0;
+  --mono:'IBM Plex Mono',ui-monospace,monospace; --sans:'IBM Plex Sans',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme:dark;
+    --bg:#121211; --surface:#1a1a19; --surface-2:#232321; --line:#33332f; --line-strong:#4a4a45;
+    --ink:#f0efec; --ink-2:#c3c2b7; --ink-3:#8f8e86;
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70;
+    --seq1:#184f95; --seq2:#256abf; --seq3:#3987e5; --seq4:#6da7ec; --seq5:#b7d3f6;
+    --land:#20201e; --water:#16191d; --nodata:#2a2a27;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.45}
+a{color:var(--s1)}
+header.top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:20px 28px 14px;border-bottom:2px solid var(--ink);flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;gap:2px}
+.brand .kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.brand h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.01em}
+.brand .sub{color:var(--ink-2);font-size:13.5px}
+.poc{font-family:var(--mono);font-size:11.5px;border:1.5px solid var(--ink);padding:6px 10px;max-width:440px;line-height:1.4}
+nav.tabs{display:flex;gap:4px;padding:0 28px;border-bottom:1px solid var(--line);background:var(--surface);overflow-x:auto}
+nav.tabs a{padding:12px 14px;text-decoration:none;color:var(--ink-2);font-weight:500;border-bottom:3px solid transparent;white-space:nowrap}
+nav.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--ink)}
+main{padding:20px 28px 48px;max-width:1440px;margin:0 auto}
+.view{display:none}.view.on{display:block}
+.badge{display:inline-flex;align-items:center;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;padding:1px 6px;border-radius:3px;border:1px solid var(--line-strong);color:var(--ink-2);white-space:nowrap;vertical-align:1px}
+.badge.observed{border-color:var(--ink);color:var(--ink)}
+.badge.claimed{border-style:dashed}
+.badge.estimate{background:repeating-linear-gradient(135deg,transparent 0 4px,var(--surface-2) 4px 7px)}
+.badge.unknown,.badge.notloaded{color:var(--ink-3);border-color:var(--line)}
+.warnbar{border-left:4px solid var(--warning);background:var(--surface);padding:10px 14px;font-size:13.5px;margin-bottom:16px;border-radius:0 6px 6px 0}
+.layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(340px,1fr);gap:20px;align-items:start}
+@media (max-width:1000px){.layout{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px}
+.toolbar label{display:inline-flex;gap:6px;align-items:center;cursor:pointer;color:var(--ink-2)}
+.mapwrap{position:relative;padding:6px}
+.mapwrap svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px 12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-2)}
+.ramp{display:inline-flex;align-items:center;gap:0}
+.ramp span{width:22px;height:10px;display:inline-block}
+.pad{padding:14px 16px}
+h2{font-size:17px;margin:0 0 4px}
+h3{font-size:15px;margin:0 0 6px}
+.lead{color:var(--ink-2);font-size:13.5px;margin:0 0 12px;max-width:860px}
+.note{font-size:12.5px;color:var(--ink-2)}
+.wrow{display:grid;grid-template-columns:1fr 96px 26px;gap:4px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.wrow:last-child{border-bottom:0}
+.wrow .nm{font-weight:600}
+.wrow .ds{grid-column:1/-1;font-size:12px;color:var(--ink-2);margin-top:-2px}
+.wrow input[type=range]{width:96px;accent-color:var(--ink)}
+.wrow .wv{font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+.wrow.off{opacity:.62}
+.wrow.off .nm::after{content:'  not loaded';font-family:var(--mono);font-size:10px;text-transform:uppercase;color:var(--ink-3);font-weight:400}
+.cellhead{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.score-big{font-size:28px;font-weight:700;letter-spacing:-.02em}
+.bar{height:8px;background:var(--surface-2);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--seq4);border-radius:4px}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t th{text-align:left;font-weight:600;color:var(--ink-2);font-size:12px;border-bottom:1.5px solid var(--line-strong);padding:7px 8px}
+table.t td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
+table.t td.num,table.t th.num{text-align:right;font-variant-numeric:tabular-nums}
+table.t tr.sel td{background:var(--surface-2)}
+.toplist button{all:unset;cursor:pointer;display:grid;grid-template-columns:22px 1fr 44px;gap:8px;width:100%;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px;align-items:center}
+.toplist button:hover .tn{text-decoration:underline}
+.toplist .rk{font-family:var(--mono);color:var(--ink-3)}
+.toplist .sc{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line-strong);border-radius:6px;padding:8px 10px;font-size:12.5px;box-shadow:0 4px 14px rgba(0,0,0,.12);max-width:270px;opacity:0;transition:opacity .08s;z-index:5}
+.tip b{display:block;font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:18px}
+.kpi{padding:14px 16px}.kpi .v{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.1}.kpi .l{font-size:13px;color:var(--ink-2);margin-top:4px}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:900px){.twocol{grid-template-columns:1fr}}
+.sources li{margin-bottom:4px;font-size:13px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+footer{padding:16px 28px 28px;color:var(--ink-3);font-size:12px;border-top:1px solid var(--line)}
+.stack>*+*{margin-top:16px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="kicker">Popskunk Industries · Data Centre Evidence Atlas · Proof of concept</span>
+    <h1>Scotland siting screen</h1>
+    <span class="sub">Where would a data centre do least harm and most good? A national screen with adjustable weights, not a recommendation.</span>
+  </div>
+  <div class="poc">Built 11 Nov 2026, data updated <span data-asof="updated"></span>. <b>5 of 11 layers are loaded</b>, one of them (SPEN’s local network outlook) for central and southern Scotland only. Transmission, water, brownfield land, peat and nature, flood and fibre are not. Every value carries a tag showing where it came from.</div>
+</header>
+<nav class="tabs" aria-label="Views">
+  <a href="#siting">Siting screen</a>
+  <a href="#register">National register</a>
+  <a href="#method">Method and sources</a>
+</nav>
+<main>
+  <section id="v-siting" class="view">
+    <div class="warnbar"><b>Read with care.</b> SPEN’s local network forecasts are now loaded for central and southern Scotland. They show local pressure from electrification, not transmission capacity for a large site. Without transmission and water data, high scores mostly mean “near people and heat demand, but not on top of homes”. Grid position would likely pull the picture north, towards where wind power is curtailed, and water stress would pull it west. Treat the colours as a first screen, not a site list.</div>
+    <div class="layout">
+      <div class="card">
+        <div class="toolbar">
+          <label><input type="checkbox" id="t-props" checked> Proposals in the pipeline</label>
+          <label><input type="checkbox" id="t-towns" checked> Main towns</label>
+          <label><input type="checkbox" id="t-councils"> Council boundaries</label>
+          <label><input type="checkbox" id="t-spdonly"> Only cells with local network data (SP Distribution area)</label>
+        </div>
+        <div class="mapwrap" id="mapwrap"><svg id="map" viewBox="0 0 640 780" role="img" aria-label="Hexagon map of Scotland coloured by siting score"></svg><div class="tip" id="tip"></div></div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="stack">
+        <div class="card pad" id="weights"></div>
+        <div class="card pad" id="cellpanel"></div>
+        <div class="card pad"><h3>Highest-scoring areas at these weights</h3><p class="note" style="margin:0 0 6px">One cell per nearest town, so the list isn’t one city repeated. Change the weights and the list changes.</p><div class="toplist" id="toplist"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-register" class="view">
+    <h2>Scotland’s data centre pipeline: 24 proposals, about 6.7 GW where capacity is published</h2>
+    <p class="lead">Built from Action to Protect Rural Scotland’s public register (last updated 13 August 2026), with capacities as the developers state them. APRS campaigns against hyperscale data centres; its list is used here because it is the most complete public register found, and each entry should be checked against the council’s planning portal.</p>
+    <div class="kpis" id="kpis"></div>
+    <div class="twocol">
+      <div class="card pad"><h3>Claimed capacity by council area</h3><p class="note" style="margin:0 0 6px">MW where published. Sites with no published figure are not counted.</p><div id="councilchart"></div></div>
+      <div class="card pad"><h3>Diagnostic scorecards so far</h3><p class="note">The full eight-indicator diagnostic exists for these areas. Other sites have register entries only.</p>
+        <ul style="font-size:14px;padding-left:18px">
+          <li><a href="../fife/" target="_blank" rel="noopener">Fife: Cato at Auchtertool</a></li>
+          <li><a href="../north-lanarkshire/" target="_blank" rel="noopener">North Lanarkshire pilot</a> (Ravenscraig, Chapelhall, Newhouse, Plains)</li>
+        </ul>
+        <p class="note">The APRS register suggests two corrections for the North Lanarkshire atlas: the East Airdrie campus appears to be Apatura’s Plains (Drumshangie) site, and DV4 is listed at 100–125 MW within the AI Growth Zone’s 500 MW.</p></div>
+    </div>
+    <div class="card pad" style="margin-top:20px"><h3>Register</h3><div id="regtable"></div></div>
+  </section>
+
+  <section id="v-method" class="view">
+    <div class="twocol">
+      <div>
+        <h3>How a cell is scored</h3>
+        <p class="lead">Scotland is split into about 2,000 hexagons, each roughly 7 km across. Each loaded layer gives a cell a score from 0 to 1. The siting score is the weighted average of the loaded layers, using the weights you set. Layers that are not loaded take no part, and the screen says so. The local network layer covers only SP Distribution’s area (about 490 cells); elsewhere it is skipped for that cell, so northern cells are scored on fewer layers.</p>
+        <div class="card"><div id="methodtable"></div></div>
+        <p class="note" style="margin-top:10px">Values are measured from each hexagon’s centre, so a cell is a 7 km area, not a site. Settlement data is GeoNames (towns over about 1,000 people), which covers about 4.8 million of Scotland’s 5.4 million people; heat demand is a domestic-only estimate of population ÷ 2.2 × 12 MWh.</p>
+      </div>
+      <div>
+        <h3>What the full screen needs</h3>
+        <p class="lead">Each missing layer, and the open dataset that fills it.</p>
+        <div class="card"><div id="datastatus"></div></div>
+      </div>
+    </div>
+    <h3 style="margin-top:24px">Sources</h3>
+    <ol class="sources" id="sources"></ol>
+  </section>
+</main>
+<footer>Popskunk Industries · Data Centre Evidence Atlas proof of concept · A screen for planning evidence, not advice or a site recommendation. Boundaries: ONS local authority districts 2013 via UK-GeoJSON (Open Government Licence). Settlements: GeoNames (CC BY 4.0) via the all-the-cities package. Proposal locations are approximate, placed by hand from the place names in the register.</footer>
+
+<script>
+const NAT = /*@DATA:scotland/national*/null;
+// Make every polygon wind the way d3 expects: reverse any part whose area covers most of the globe.
+function fixWinding(geom){
+  const polys = geom.type==='Polygon' ? [geom.coordinates] : geom.coordinates;
+  const out = polys.map(rings=>{ const a = d3.geoArea({type:'Polygon',coordinates:rings}); return a>2*Math.PI ? rings.map(r=>r.slice().reverse()) : rings; })
+                   .filter(rings=>d3.geoArea({type:'Polygon',coordinates:rings})>1e-9);
+  return {type:'MultiPolygon',coordinates:out};
+}
+NAT.outline.geometry = fixWinding(NAT.outline.geometry);
+NAT.councils.features.forEach(f=>f.geometry=fixWinding(f.geometry));
+
+const META = /*@DATA:meta*/null;
+const SRC = /*@DATA:scotland/sources*/null;
+const srcKeys = Object.keys(SRC);
+const cite = ids => (ids||[]).map(id=>`<a href="${SRC[id].u}" target="_blank" rel="noopener" title="${SRC[id].t.replace(/"/g,'&quot;')}">[${srcKeys.indexOf(id)+1}]</a>`).join(' ');
+const badge = k => `<span class="badge ${k}">${k==='notloaded'?'not loaded':k}</span>`;
+const fmt = (n,d=0) => n==null ? '–' : n.toLocaleString('en-GB',{maximumFractionDigits:d,minimumFractionDigits:d});
+
+/* ---------- Register (APRS, 13 Aug 2026). Locations approximate from place names. ---------- */
+// stage: planning | pre | stalled
+const REG = /*@DATA:scotland/register*/null;
+const STAGE = {planning:{label:'In planning (PAN or application)',color:'var(--s2)',fill:true},pre:{label:'Not yet in planning',color:'var(--s3)',fill:false},stalled:{label:'Unlikely or stalled',color:'var(--ink-3)',fill:false}};
+const PEAK_MW = 4000; // APRS citing NESO: just over 4,000 MW
+
+/* ---------- Layers ---------- */
+const kx = 111.32*Math.cos(NAT.lat0*Math.PI/180), ky = 110.57;
+const cells = NAT.cells.map(([lon,lat,heat,pop30,dmin,near,spd],i)=>({i,lon,lat,heat,pop30,dmin,near,spd}));
+const tc = s => s ? s.toLowerCase().replace(/\b\w/g,m=>m.toUpperCase()) : s;
+const pctRank = (arr, key) => { const s = arr.map(c=>c[key]).slice().sort((a,b)=>a-b); return v => v<=0 ? 0 : d3.bisectLeft(s, v)/(s.length-1); };
+const rHeat = pctRank(cells,'heat'), rPop = pctRank(cells,'pop30');
+function mwNear(c, km=25){ let mw=0, unk=0; for(const p of REG){ if(p.stage==='stalled') continue; const d=Math.hypot((p.lon-c.lon)*kx,(p.lat-c.lat)*ky); if(d<=km){ if(p.mw) mw+=p.mw; else unk++; } } return {mw,unk}; }
+cells.forEach(c=>{ const m=mwNear(c); c.mw25=m.mw; c.unk25=m.unk; });
+
+const LAYERS = [
+  {id:'heat', name:'Heat offtake', loaded:true, w:3, tag:'estimate', src:['geonames','se_heat'],
+   desc:'Estimated domestic heat demand within 10 km. More nearby demand means more of the waste heat could be used.',
+   val:c=>`${fmt(c.heat)} GWh/yr within 10 km`, score:c=>rHeat(c.heat)},
+  {id:'work', name:'Workforce access', loaded:true, w:2, tag:'estimate', src:['geonames'],
+   desc:'People living within 30 km, as a proxy for construction and operating workforce.',
+   val:c=>`${fmt(c.pop30)} people within 30 km`, score:c=>rPop(c.pop30)},
+  {id:'homes', name:'Distance from homes', loaded:true, w:3, tag:'estimate', src:['geonames'],
+   desc:'Distance from the cell centre to the nearest town of about 1,000+. Under 1.5 km scores 0, rising to full marks at 4 km.',
+   val:c=>`${fmt(c.dmin,1)} km to ${c.near}`, score:c=>Math.max(0,Math.min(1,(c.dmin-1.5)/2.5))},
+  {id:'cumul', name:'Cumulative pressure', loaded:true, w:2, tag:'observed', src:['aprs'],
+   desc:'Claimed MW already proposed within 25 km. 1,500 MW or more scores 0. Sites with no published capacity are flagged, not counted.',
+   val:c=>`${fmt(c.mw25)} MW proposed within 25 km${c.unk25?` (+${c.unk25} with no figure)`:''}`, score:c=>1-Math.min(1,c.mw25/1500)},
+  {id:'local', name:'Local network outlook', loaded:true, partial:true, w:2, tag:'observed', src:['spd','spd_poly'],
+   desc:'When SPEN forecasts spare 11 kV demand capacity runs out in the cell’s primary substation area (Holistic Transition). Already gone scores 0; not before 2049 scores 1. SP Distribution area only (central and southern Scotland); elsewhere this layer is skipped for the cell.',
+   val:c=>c.spd ? `${tc(c.spd[0])} primary (${tc(c.spd[1])}): ${c.spd[2][0]===0?'not before 2049':'runs out by '+c.spd[2][0]}` : 'Outside SP Distribution area (SSEN data not loaded)',
+   score:c=>{ if(!c.spd) return null; const z=c.spd[2][0]; return z===0 ? 1 : Math.max(0,Math.min(1,(z-2026)/(2049-2026))); }},
+  {id:'grid', name:'Transmission headroom and constraint position', loaded:false, w:4, need:'NESO connections data and transmission boundary data, plus SSEN headroom for the north', src:['ssen','cms']},
+  {id:'water', name:'Water stress', loaded:false, w:3, need:'SEPA scarcity history by catchment and abstraction data', src:['sepa']},
+  {id:'brown', name:'Brownfield and vacant land', loaded:false, w:3, need:'Scottish Vacant and Derelict Land Survey (Spatial Data Scotland)', src:[]},
+  {id:'nature', name:'Peat and nature designations', loaded:false, w:3, need:'NatureScot Carbon and Peatland Map 2016, and SSSI, SAC and SPA boundaries', src:['npf4']},
+  {id:'flood', name:'Flood risk', loaded:false, w:2, need:'SEPA flood maps', src:[]},
+  {id:'fibre', name:'Fibre and connectivity', loaded:false, w:1, need:'Ofcom Connected Nations (partial); trunk routes are not public', src:[]}
+];
+function composite(c){ let s=0,w=0; for(const L of LAYERS){ if(!L.loaded||!L.w) continue; const v=L.score(c); if(v==null) continue; s+=L.w*v; w+=L.w; } return w? s/w : 0; }
+
+/* ---------- Map ---------- */
+const svg = d3.select('#map'), W=640, H=780;
+const mainland = {type:'MultiPoint',coordinates:[[-7.7,54.62],[-0.75,54.62],[-0.75,59.4],[-7.7,59.4]]};
+const proj = d3.geoMercator().fitExtent([[10,10],[W-10,H-10]], mainland);
+// Shetland inset
+const shetBox = {x:470,y:14,w:150,h:190};
+const projS = d3.geoMercator().fitExtent([[shetBox.x+8,shetBox.y+8],[shetBox.x+shetBox.w-8,shetBox.y+shetBox.h-8]], {type:'MultiPoint',coordinates:[[-1.8,59.5],[-0.7,59.5],[-0.7,60.88],[-1.8,60.88]]});
+const isShet = c => c.lat > 59.45;
+const P = (lon,lat) => (lat>59.45 ? projS : proj)([lon,lat]);
+svg.append('rect').attr('width',W).attr('height',H).attr('fill','var(--water)');
+const outlineClip = {type:'Feature',geometry:NAT.outline.geometry};
+svg.append('path').datum(outlineClip).attr('d',d3.geoPath(proj)).attr('fill','var(--land)');
+svg.append('rect').attr('x',shetBox.x).attr('y',shetBox.y).attr('width',shetBox.w).attr('height',shetBox.h).attr('fill','var(--water)').attr('stroke','var(--line-strong)');
+svg.append('path').datum(outlineClip).attr('d',d3.geoPath(projS)).attr('fill','var(--land)').attr('clip-path','url(#shetclip)');
+svg.append('defs').html(`<clipPath id="shetclip"><rect x="${shetBox.x}" y="${shetBox.y}" width="${shetBox.w}" height="${shetBox.h}"/></clipPath>`);
+svg.append('text').attr('x',shetBox.x+6).attr('y',shetBox.y+shetBox.h-6).attr('font-size',10.5).attr('font-family','var(--mono)').attr('fill','var(--ink-3)').text('SHETLAND (INSET)');
+const gHex = svg.append('g'), gCouncil = svg.append('g'), gTowns = svg.append('g'), gProps = svg.append('g'), gSel = svg.append('g');
+const R = NAT.R;
+function hexPath(c){ const pts=[]; for(let k=0;k<6;k++){ const a=Math.PI/180*(60*k+30); pts.push(P(c.lon+R*0.98*Math.cos(a)/kx, c.lat+R*0.98*Math.sin(a)/ky)); } return 'M'+pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join('L')+'Z'; }
+cells.forEach(c=>c.d=hexPath(c));
+const BINS = [0.2,0.4,0.6,0.8];
+const COLORS = ['var(--seq1)','var(--seq2)','var(--seq3)','var(--seq4)','var(--seq5)'];
+const binOf = v => BINS.findIndex(b=>v<b)===-1 ? 4 : BINS.findIndex(b=>v<b);
+let selected = null;
+const tip = d3.select('#tip');
+function showTip(ev, html){ const box=document.getElementById('mapwrap').getBoundingClientRect(); tip.html(html).style('opacity',1); const tw=tip.node().offsetWidth; let x=ev.clientX-box.left+14, y=ev.clientY-box.top+14; if(x+tw>box.width) x=ev.clientX-box.left-tw-14; tip.style('left',x+'px').style('top',y+'px'); }
+const hideTip = ()=>tip.style('opacity',0);
+const hexSel = gHex.selectAll('path').data(cells).join('path').attr('d',c=>c.d).attr('stroke','var(--surface)').attr('stroke-width',0.4).style('cursor','pointer')
+  .on('mousemove',(ev,c)=>showTip(ev,`<b>Near ${c.near}</b>Siting score ${fmt(composite(c),2)} (${['lowest','second','middle','fourth','top'][c.q]} fifth)<br><span class="note">Click for the breakdown</span>`))
+  .on('mouseleave',hideTip).on('click',(ev,c)=>selectCell(c));
+function paint(){ cells.forEach(c=>c.s=composite(c)); const sorted=cells.map(c=>c.s).sort((a,b)=>a-b); const q=[0.2,0.4,0.6,0.8].map(p=>d3.quantileSorted(sorted,p)); cells.forEach(c=>{ c.q = q.findIndex(t=>c.s<t); if(c.q===-1) c.q=4; }); const only=document.getElementById('t-spdonly').checked; hexSel.attr('fill',c=> only && !c.spd ? 'var(--nodata)' : COLORS[c.q]).attr('fill-opacity',c=> only && !c.spd ? 0.6 : 1); }
+gCouncil.selectAll('path').data(NAT.councils.features).join('path').attr('d',d3.geoPath(proj)).attr('fill','none').attr('stroke','var(--ink-2)').attr('stroke-width',0.6).attr('stroke-opacity',0.7).style('display','none').style('pointer-events','none');
+const LABELS = ['Glasgow','Edinburgh','Aberdeen','Dundee','Inverness','Perth','Ayr','Kirkcaldy','Dumfries','Stirling'];
+const bigTowns = NAT.towns.filter(t=>LABELS.includes(t[0]));
+const tg = gTowns.selectAll('g').data(bigTowns).join(e=>{const g=e.append('g'); g.append('circle').attr('r',2.4).attr('fill','var(--ink)'); g.append('text').attr('x',5).attr('y',-4).attr('font-size',11).attr('fill','var(--ink)').attr('paint-order','stroke').attr('stroke','var(--surface)').attr('stroke-width',3).attr('stroke-linejoin','round'); return g;})
+  .attr('transform',t=>`translate(${P(t[1],t[2])})`).style('pointer-events','none');
+tg.select('text').text(t=>t[0]).attr('text-anchor',t=>['Glasgow','Ayr','Stirling'].includes(t[0])?'end':'start').attr('x',t=>['Glasgow','Ayr','Stirling'].includes(t[0])?-6:6)
+  .attr('y',t=>t[0]==='Edinburgh'?12:t[0]==='Aberdeen'?14:-5);
+const rMW = d3.scaleSqrt().domain([0,1000]).range([0,13]);
+const pg = gProps.selectAll('g').data(REG).join(e=>{const g=e.append('g').style('cursor','pointer'); g.append('circle').attr('class','hit').attr('r',9).attr('fill','transparent'); g.append('circle').attr('class','mk'); return g;})
+  .attr('transform',p=>`translate(${P(p.lon,p.lat)})`)
+  .on('mousemove',(ev,p)=>showTip(ev,`<b>${p.name}</b>${p.mw?fmt(p.mw)+' MW '+badge('claimed'):'Capacity not published'}<br>${p.dev}<br>${STAGE[p.stage].label}${p.atlas?'<br><span class="note">Has a diagnostic scorecard (see register)</span>':''}`))
+  .on('mouseleave',hideTip).on('click',(ev,p)=>{ location.hash='register'; setTimeout(()=>{ const r=document.getElementById('reg-'+REG.indexOf(p)); if(r){ r.classList.add('sel'); r.scrollIntoView({block:'center'}); } },60); });
+pg.select('circle.mk').attr('r',p=>Math.max(3.5,rMW(p.mw||0))).attr('fill',p=>STAGE[p.stage].fill?STAGE[p.stage].color:'var(--surface)').attr('fill-opacity',p=>STAGE[p.stage].fill?0.9:1)
+  .attr('stroke',p=>STAGE[p.stage].fill?'var(--surface)':STAGE[p.stage].color).attr('stroke-width',1.5).attr('stroke-dasharray',p=>STAGE[p.stage].fill?null:'3 2');
+document.getElementById('t-spdonly').onchange=()=>update();
+['t-props','t-towns','t-councils'].forEach(id=>document.getElementById(id).onchange=()=>{ gProps.style('display',document.getElementById('t-props').checked?null:'none'); gTowns.style('display',document.getElementById('t-towns').checked?null:'none'); gCouncil.selectAll('path').style('display',document.getElementById('t-councils').checked?null:'none'); });
+document.getElementById('legend').innerHTML = `<span>Siting score, ranked in fifths of all cells</span><span>Lowest 20%</span><span class="ramp">${COLORS.map(c=>`<span style="background:${c}"></span>`).join('')}</span><span>Top 20%</span>`+
+  Object.values(STAGE).map(s=>`<span style="display:inline-flex;gap:6px;align-items:center"><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="${s.fill?s.color:'none'}" stroke="${s.color}" stroke-width="1.5" ${s.fill?'':'stroke-dasharray="3 2"'}/></svg>${s.label}</span>`).join('')+`<span>Circle area = claimed MW</span>`;
+
+/* ---------- Panels ---------- */
+function renderWeights(){
+  const el = document.getElementById('weights');
+  el.innerHTML = `<h3>Weights</h3><p class="note" style="margin:0 0 4px">Set how much each layer matters, from 0 (ignore) to 5. Greyed layers are part of the method but have no data yet.</p>` +
+   LAYERS.map(L=>`<div class="wrow ${L.loaded?'':'off'}"><span class="nm">${L.name}</span><input type="range" min="0" max="5" step="1" value="${L.w}" data-id="${L.id}" ${L.loaded?'':'disabled'} aria-label="Weight for ${L.name}"><span class="wv" id="wv-${L.id}">${L.loaded?L.w:'–'}</span><span class="ds">${L.loaded?L.desc+' '+badge(L.tag)+' '+cite(L.src):'Needs: '+L.need+'. '+cite(L.src)}</span></div>`).join('');
+  el.querySelectorAll('input[type=range]').forEach(inp=>inp.oninput=()=>{ const L=LAYERS.find(x=>x.id===inp.dataset.id); L.w=+inp.value; document.getElementById('wv-'+L.id).textContent=L.w; update(); });
+}
+function councilOf(c){ const f = NAT.councils.features.find(f=>d3.geoContains(f,[c.lon,c.lat])); return f?f.properties.name:'(coastal cell)'; }
+function selectCell(c){
+  selected = c;
+  gSel.selectAll('path').data([c]).join('path').attr('d',x=>x.d).attr('fill','none').attr('stroke','var(--ink)').attr('stroke-width',2.5).style('pointer-events','none');
+  renderCell();
+}
+function renderCell(){
+  const el = document.getElementById('cellpanel'); const c = selected;
+  if(!c){ el.innerHTML = '<h3>Cell breakdown</h3><p class="note">Click any hexagon to see why it scores as it does.</p>'; return; }
+  const s = composite(c);
+  el.innerHTML = `<div class="cellhead"><div><h3 style="margin:0">Near ${c.near}</h3><div class="note">${councilOf(c)} · cell centre ${fmt(c.lat,3)}, ${fmt(c.lon,3)}</div></div><div class="score-big">${fmt(s,2)}</div></div>
+   <table class="t" style="margin-top:8px"><thead><tr><th>Layer</th><th>Value</th><th class="num">Score</th></tr></thead><tbody>${
+    LAYERS.map(L=>L.loaded ? (L.score(c)==null ? `<tr><td>${L.name}</td><td colspan="2">${L.val(c)} ${badge('notloaded')}</td></tr>` : `<tr><td>${L.name}<div class="note">weight ${L.w}</div></td><td>${L.val(c)} ${badge(L.tag)}</td><td class="num" style="width:90px">${fmt(L.score(c),2)}<div class="bar"><i style="width:${100*L.score(c)}%"></i></div></td></tr>`)
+                          : `<tr><td>${L.name}</td><td colspan="2">${badge('notloaded')}</td></tr>`).join('')}</tbody></table>
+   <p class="note" style="margin-bottom:0">A cell is a 7 km area. A real site still needs the full diagnostic: grid offer, water, land, nature, heat offtaker and community benefit.</p>`;
+}
+function renderTop(){
+  const seen = new Set(), out = [];
+  const only=document.getElementById('t-spdonly').checked;
+  for(const c of [...cells].filter(c=>!only||c.spd).sort((a,b)=>b.s-a.s)){ if(seen.has(c.near)) continue; seen.add(c.near); out.push(c); if(out.length===10) break; }
+  const el = document.getElementById('toplist');
+  el.innerHTML = out.map((c,i)=>`<button data-i="${c.i}"><span class="rk">${i+1}</span><span class="tn">Near ${c.near}<span class="note"> · ${fmt(c.dmin,1)} km from it</span></span><span class="sc">${fmt(c.s,2)}</span></button>`).join('');
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>selectCell(cells[+b.dataset.i]));
+}
+function update(){ paint(); renderTop(); renderCell(); }
+
+/* ---------- Register view ---------- */
+function renderRegister(){
+  const live = REG.filter(p=>p.stage!=='stalled'), known = live.filter(p=>p.mw), tot = d3.sum(known,p=>p.mw);
+  document.getElementById('kpis').innerHTML = `
+   <div class="card kpi"><div class="v">${live.length}</div><div class="l">live proposals: ${REG.filter(p=>p.stage==='planning').length} in planning, ${REG.filter(p=>p.stage==='pre').length} not yet in it (Ravenscraig counted once here, as two sites in APRS) ${cite(['aprs'])}</div></div>
+   <div class="card kpi"><div class="v">${fmt(tot)} MW</div><div class="l">claimed across the ${known.length} with a published figure; ${live.length-known.length} have none ${badge('claimed')}</div></div>
+   <div class="card kpi"><div class="v">≈${fmt(tot/PEAK_MW,1)}×</div><div class="l">Scotland’s winter peak demand of just over 4,000 MW (NESO, cited by APRS) ${badge('estimate')}</div></div>
+   <div class="card kpi"><div class="v">${fmt(100*d3.sum(known.filter(p=>p.dev.includes('Apatura')),p=>p.mw)/tot)}%</div><div class="l">of the published capacity comes from one developer, Apatura ${badge('estimate')}</div></div>`;
+  const byC = d3.rollups(known, v=>d3.sum(v,p=>p.mw), p=>p.council).sort((a,b)=>b[1]-a[1]);
+  hbar('#councilchart', byC.map(([k,v])=>({label:k,v})));
+  document.getElementById('regtable').innerHTML = `<table class="t"><thead><tr><th>Site</th><th>Council</th><th>Developer</th><th>Stage</th><th class="num">MW</th><th>Scorecard</th></tr></thead><tbody>${
+    REG.map((p,i)=>`<tr id="reg-${i}"><td><span class="dot" style="background:${STAGE[p.stage].fill?STAGE[p.stage].color:'transparent'};border:1.5px ${STAGE[p.stage].fill?'solid':'dashed'} ${STAGE[p.stage].color}"></span> ${p.name}</td><td>${p.council}</td><td>${p.dev}</td><td>${p.note}</td><td class="num">${p.mw?fmt(p.mw):'–'}</td><td>${p.atlas?`<a href="${p.atlas}" target="_blank" rel="noopener">Open</a>`:'<span class="note">Not yet</span>'}</td></tr>`).join('')
+  }</tbody></table><p class="note">Source for every row: ${cite(['aprs'])}; cross-checked against ${cite(['scot','rs_pipe'])}. Midpoints are used where a range is given (DV4, Cowlairs). APRS also lists five sites holding Gate 2 grid connections but not yet proposed: Clydebridge, Edzell, Inchinan, Jawcraig and Easterhouse, about 2,020 MW.</p>`;
+}
+function hbar(el, rows){
+  const host = d3.select(el); host.selectAll('*').remove();
+  const w=560,rowH=26,ml=150,mr=64,h=rows.length*rowH+28;
+  const s = host.append('svg').attr('viewBox',`0 0 ${w} ${h}`).attr('width','100%').style('max-width','620px').style('display','block');
+  const x = d3.scaleLinear().domain([0,d3.max(rows,d=>d.v)]).nice().range([ml,w-mr]);
+  s.append('g').selectAll('line').data(x.ticks(4)).join('line').attr('x1',d=>x(d)).attr('x2',d=>x(d)).attr('y1',2).attr('y2',h-22).attr('stroke','var(--line)');
+  s.append('g').selectAll('text').data(x.ticks(4)).join('text').attr('x',d=>x(d)).attr('y',h-6).attr('text-anchor','middle').attr('font-size',11).attr('fill','var(--ink-3)').text(d=>fmt(d)+' MW');
+  const g = s.append('g').selectAll('g').data(rows).join('g').attr('transform',(d,i)=>`translate(0,${i*rowH+4})`);
+  g.append('text').attr('x',ml-8).attr('y',rowH/2).attr('dominant-baseline','middle').attr('text-anchor','end').attr('font-size',12).attr('fill','var(--ink)').text(d=>d.label);
+  g.append('path').attr('d',d=>{const x0=ml,x1=Math.max(ml+2,x(d.v)),y0=5,y1=rowH-6,r=Math.min(4,(x1-x0)/2);return `M${x0},${y0}H${x1-r}Q${x1},${y0} ${x1},${y0+r}V${y1-r}Q${x1},${y1} ${x1-r},${y1}H${x0}Z`;}).attr('fill','var(--s2)');
+  g.append('text').attr('x',d=>x(d.v)+6).attr('y',rowH/2).attr('dominant-baseline','middle').attr('font-size',11.5).attr('fill','var(--ink-2)').text(d=>fmt(d.v)+' MW');
+}
+
+/* ---------- Method view ---------- */
+function renderMethod(){
+  document.getElementById('methodtable').innerHTML = `<table class="t"><thead><tr><th>Layer</th><th>How it scores</th><th>Status</th></tr></thead><tbody>${
+    LAYERS.map(L=>`<tr><td><b>${L.name}</b></td><td>${L.loaded?L.desc:'Planned. '+L.need+'.'}</td><td>${L.loaded?badge(L.tag):badge('notloaded')}</td></tr>`).join('')}</tbody></table>`;
+  document.getElementById('datastatus').innerHTML = `<table class="t"><thead><tr><th>Layer</th><th>Dataset that fills it</th></tr></thead><tbody>${
+    LAYERS.filter(L=>!L.loaded).map(L=>`<tr><td>${L.name}</td><td>${L.need} ${cite(L.src)}</td></tr>`).join('')}
+    <tr><td>Heat network zones</td><td>Each council’s LHEES potential zones, to replace the population-based heat estimate ${cite(['sg_hn'])}</td></tr></tbody></table>
+    <p class="note pad" style="margin:0">Existing national work: Host in Scotland’s fixed list of 20 sites ${cite(['hostscot'])} and a UK-wide academic screen of regions ${cite(['mdpi'])}. Neither is open, updated or includes heat reuse.</p>`;
+  document.getElementById('sources').innerHTML = srcKeys.map(k=>`<li><a href="${SRC[k].u}" target="_blank" rel="noopener">${SRC[k].t}</a></li>`).join('');
+}
+
+/* ---------- Routing ---------- */
+const VIEWS=['siting','register','method'];
+function route(){ let v=(location.hash||'#siting').slice(1); if(!VIEWS.includes(v)) v='siting';
+  VIEWS.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));
+  document.querySelectorAll('nav.tabs a').forEach(a=>{ if(a.getAttribute('href')==='#'+v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  if(v!=='register') document.querySelectorAll('tr.sel').forEach(r=>r.classList.remove('sel'));
+  window.scrollTo(0,0); }
+window.addEventListener('hashchange',route);
+renderWeights(); paint(); renderTop(); renderCell(); renderRegister(); renderMethod(); route();
+
+const fmtDate = s => { if(!s) return 'unknown'; const d=new Date(s+'T12:00:00Z'); return isNaN(d)?s:d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}); };
+document.querySelectorAll('[data-asof]').forEach(el=>{ const k=el.dataset.asof.split('.'); let v=META; k.forEach(x=>v=v&&v[x]); el.textContent=fmtDate(v); });
+</script>
+</body>
+</html>

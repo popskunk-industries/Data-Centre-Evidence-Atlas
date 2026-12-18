@@ -1,0 +1,331 @@
+[
+ {
+  "id": "ravenscraig",
+  "short": "Ravenscraig",
+  "name": "Ravenscraig AI Data Centre Campus",
+  "developer": "Apatura (Apatura DC Project 2 Ltd)",
+  "address": "SevenFourEight zone, Ravenscraig Regeneration Area, ML1 1NR",
+  "lat": 55.797,
+  "lon": -3.94,
+  "status": "planning",
+  "statusText": "Pre-application consultation from Aug 2025; application filed with the council",
+  "statusSrc": [
+   "pan_rav",
+   "rs_pipe"
+  ],
+  "mw": {
+   "v": 550,
+   "k": "claimed",
+   "note": "550 MW demand utility capacity",
+   "src": [
+    "pan_rav",
+    "stv_rav"
+   ]
+  },
+  "pue": null,
+  "cooling": null,
+  "heatClaim": null,
+  "grid": {
+   "text": "Developer says 550 MW of grid connections are expected by 2030",
+   "k": "claimed",
+   "src": [
+    "stv_rav"
+   ]
+  },
+  "land": {
+   "type": "brownfield",
+   "text": "Former Ravenscraig steelworks, 160 acres within the regeneration masterplan",
+   "k": "observed",
+   "src": [
+    "stv_rav"
+   ]
+  },
+  "fibre": null,
+  "benefit": null,
+  "extra": [
+   [
+    "Battery storage",
+    "650 MW BESS, consented separately (Section 36)",
+    "claimed",
+    [
+     "bdaily_rav",
+     "pan_rav"
+    ]
+   ],
+   [
+    "Investment",
+    "£3.9bn stated by the developer",
+    "claimed",
+    [
+     "stv_rav"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "datavita-aigz",
+  "short": "DataVita AI Growth Zone",
+  "name": "DataVita AI Growth Zone expansion (DV3 + DV4)",
+  "developer": "DataVita, with CoreWeave",
+  "address": "York Road and Lancaster Avenue, Chapelhall",
+  "lat": 55.8455,
+  "lon": -3.943,
+  "status": "planning",
+  "statusText": "DV3 approved and under construction (due summer 2027); DV4 planning permission in principle lodged Sept 2026",
+  "statusSrc": [
+   "npm_dv",
+   "dcr_dv4",
+   "itb_dv4"
+  ],
+  "mw": {
+   "v": 500,
+   "k": "claimed",
+   "note": "Up to 500 MW of hyperscale capacity across the AI Growth Zone campus (campus-level figure; DV3 and DV4 not stated separately)",
+   "src": [
+    "cms_aigz"
+   ]
+  },
+  "pue": {
+   "v": 1.25,
+   "k": "claimed",
+   "src": [
+    "bax_dv4"
+   ]
+  },
+  "cooling": null,
+  "heatClaim": null,
+  "grid": {
+   "text": "Within a designated AI Growth Zone. UK Government has committed to energy bill discounts linked to grid-constraint savings",
+   "k": "observed",
+   "src": [
+    "cms_aigz"
+   ]
+  },
+  "land": {
+   "type": "campus",
+   "text": "Expansion of an existing campus. The DV4 application includes about 1,000 m of new native hedgerow, at least double the length removed",
+   "k": "claimed",
+   "src": [
+    "scot_dv4"
+   ]
+  },
+  "fibre": {
+   "text": "Next to DV1, an operating data centre since 2016",
+   "k": "observed",
+   "src": [
+    "npm_dv"
+   ]
+  },
+  "benefit": {
+   "gbp": 75000000,
+   "years": 15,
+   "text": "£75m community investment fund over 15 years proposed for DV4",
+   "k": "claimed",
+   "src": [
+    "dcr_dv4"
+   ]
+  },
+  "bio": {
+   "r": "caution",
+   "hl": "One measure found: new native hedgerow at least double the length removed. No biodiversity metric or habitat area found.",
+   "items": [
+    [
+     "About 1,000 m of new native hedgerow, at least double the length removed (DV4)",
+     "proposed",
+     "claimed",
+     [
+      "scot_dv4"
+     ]
+    ],
+    [
+     "Biodiversity metric result",
+     "missing",
+     "unknown",
+     []
+    ]
+   ],
+   "dt": "DV4 is a major development, so NPF4 Policy 3(b) applies.",
+   "k": [
+    "claimed",
+    "unknown"
+   ],
+   "src": [
+    "npf4"
+   ]
+  },
+  "extra": [
+   [
+    "Investment",
+    "About £850m of construction over two years (DV4)",
+    "claimed",
+    [
+     "scot_dv4"
+    ]
+   ],
+   [
+    "Area-wide fund",
+    "AI Growth Zone community fund of up to £543m over 15 years",
+    "observed",
+    [
+     "digit_aigz"
+    ]
+   ],
+   [
+    "Site",
+    "DV4: 24 acres south of Lancaster Avenue",
+    "claimed",
+    [
+     "bax_dv4"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "dv1",
+  "short": "DataVita DV1",
+  "name": "DataVita DV1 (Fortis)",
+  "developer": "DataVita",
+  "address": "1 York Road, Chapelhall",
+  "lat": 55.849,
+  "lon": -3.944,
+  "status": "operational",
+  "statusText": "Operating since 2016; consent to expand IT capacity to 40 MW",
+  "statusSrc": [
+   "npm_dv"
+  ],
+  "mw": {
+   "v": 40,
+   "k": "observed",
+   "note": "40 MW IT capacity consented (24 MW available when reported)",
+   "src": [
+    "npm_dv"
+   ]
+  },
+  "pue": {
+   "v": 1.15,
+   "k": "claimed",
+   "src": [
+    "npm_dv"
+   ]
+  },
+  "cooling": null,
+  "heatClaim": null,
+  "itLoad": true,
+  "grid": {
+   "text": "Connected and operating",
+   "k": "observed",
+   "src": [
+    "npm_dv"
+   ]
+  },
+  "land": {
+   "type": "campus",
+   "text": "Existing data centre site",
+   "k": "observed",
+   "src": [
+    "npm_dv"
+   ]
+  },
+  "fibre": {
+   "text": "Operating colocation data centre",
+   "k": "observed",
+   "src": [
+    "npm_dv"
+   ]
+  },
+  "benefit": null,
+  "extra": []
+ },
+ {
+  "id": "aurelius",
+  "short": "Aurelius, Newarthill",
+  "name": "Aurelius Data Centre Campus",
+  "developer": "ILI Group (ILI Aurelius Ltd)",
+  "address": "Land at North Lanrigg, Carlisle Road, Newarthill, ML1 5SU",
+  "lat": 55.83459,
+  "lon": -3.91809,
+  "status": "planning",
+  "statusText": "Public exhibitions Oct–Nov 2025. Objectors report two applications submitted for farmland near Newhouse, which appears to be this site",
+  "statusSrc": [
+   "pan_aur",
+   "pet_newhouse"
+  ],
+  "mw": {
+   "v": 400,
+   "k": "claimed",
+   "note": "400 MW, from a third-party listing (not yet checked against the application)",
+   "src": [
+    "dcm_aur"
+   ]
+  },
+  "pue": null,
+  "cooling": null,
+  "heatClaim": null,
+  "grid": null,
+  "land": {
+   "type": "greenbelt",
+   "text": "Farmland. Objectors say the site is green belt next to Newhouse village",
+   "k": "claimed",
+   "src": [
+    "pet_newhouse"
+   ]
+  },
+  "fibre": null,
+  "benefit": null,
+  "extra": [
+   [
+    "Associated works",
+    "Substation, battery storage and generators, per objectors’ summary",
+    "claimed",
+    [
+     "pet_newhouse"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "east-airdrie",
+  "short": "East Airdrie",
+  "name": "Digital/Data Centre & Manufacturing Campus, East Airdrie",
+  "developer": "Not named in sources found",
+  "address": "East Airdrie, ML6 7TD",
+  "lat": 55.868,
+  "lon": -3.935,
+  "status": "preapp",
+  "statusText": "Proposal of Application Notice 24/01025/PAN, 9 Oct 2024",
+  "statusSrc": [
+   "shep_ea"
+  ],
+  "mw": {
+   "v": 500,
+   "k": "claimed",
+   "note": "Grid application for 500 MW demand capacity (agent’s listing)",
+   "src": [
+    "shep_ea"
+   ]
+  },
+  "pue": null,
+  "cooling": null,
+  "heatClaim": null,
+  "grid": {
+   "text": "Grid application submitted 21 Oct 2024 for 500 MW demand",
+   "k": "claimed",
+   "src": [
+    "shep_ea"
+   ]
+  },
+  "land": null,
+  "fibre": null,
+  "benefit": null,
+  "extra": [
+   [
+    "Mix",
+    "Data centres, gigafactory, research, offices, battery storage",
+    "claimed",
+    [
+     "shep_ea"
+    ]
+   ]
+  ]
+ }
+]

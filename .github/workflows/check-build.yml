@@ -1,0 +1,29 @@
+name: Check pages match data
+
+# Fails a pull request if someone edits data/ or templates/ without rebuilding the pages.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate JSON
+        run: |
+          python - <<'EOF'
+          import json, pathlib, sys
+          bad = []
+          for p in pathlib.Path("data").rglob("*.json"):
+              try: json.loads(p.read_text(encoding="utf-8"))
+              except Exception as e: bad.append(f"{p}: {e}")
+          print("\n".join(bad) or "All data files are valid JSON.")
+          sys.exit(1 if bad else 0)
+          EOF
+      - name: Pages are built from current data
+        run: python scripts/build.py --check

@@ -1,0 +1,206 @@
+[
+ {
+  "id": "cato",
+  "short": "Cato, Auchtertool",
+  "name": "Cato Data Centre Campus",
+  "developer": "ILI Group (ILI Cato Ltd)",
+  "address": "Land north of Camilla Road, Gleniston, Auchtertool, next to Mossmorran",
+  "lat": 56.098,
+  "lon": -3.268,
+  "status": "planning",
+  "statusText": "Planning permission in principle, application 26/01243/PPP, submitted 25 May 2026. Scottish Ministers have since directed that an Environmental Impact Assessment is required, delaying assessment",
+  "statusSrc": [
+   "nfu",
+   "pet_ref",
+   "sg_dir",
+   "fife_eia"
+  ],
+  "mw": {
+   "v": 600,
+   "k": "claimed",
+   "note": "600 MW grid connection at full build-out, phased over about five years from 2027",
+   "src": [
+    "dcr_cato",
+    "itb_cato"
+   ]
+  },
+  "pue": null,
+  "heatClaim": "an independent study of heat reuse, including links to local heat networks, is under way",
+  "gridR": {
+   "r": "caution",
+   "hl": "Developer says the site holds an approved Gate 2 grid position for 600 MW, on infrastructure separate from the network serving Auchtertool village.",
+   "dt": "The claim is specific and checkable, but NESO connection data is not loaded here to confirm it. The site was chosen for its connection next to the former Mossmorran plant.",
+   "k": [
+    "claimed",
+    "unknown"
+   ],
+   "src": [
+    "dcr_cato",
+    "itb_cato",
+    "ili_cons"
+   ]
+  },
+  "waterR": {
+   "r": "caution",
+   "hl": "Developer says Cato would use about 34,000 m³ of water a year (about 239 homes), that Scottish Water has confirmed capacity, and that supply uses headroom freed by Mossmorran’s closure.",
+   "dt": "No cooling design or peak summer demand was found in public sources; the community council and local MSP describe the application as vague on water. SEPA reported East Neuk and North Fife approaching significant scarcity in July 2026; the site’s own catchment layer is not loaded.",
+   "k": [
+    "claimed",
+    "observed",
+    "unknown"
+   ],
+   "src": [
+    "dcr_water",
+    "itb_cato",
+    "lbc_cato",
+    "nat_cato",
+    "sepa26"
+   ]
+  },
+  "land": {
+   "type": "mixed",
+   "r": "caution",
+   "text": "Developer says the land is allocated for employment use in the Fife Local Development Plan (originally as a Mossmorran extension) and is not green belt. The community council says the site overlaps the Auchtertool Linn Wildlife Site and would be built over the ruins of 16th-century Hallyards/Camilla Castle; the developer says the wildlife site will not be built on",
+   "k": "claimed",
+   "src": [
+    "itb_cato",
+    "ili_cons",
+    "rs_cato",
+    "nat_cato"
+   ],
+   "extraDt": "An EIA is now required by ministerial direction, which will test these points."
+  },
+  "fibre": null,
+  "benefit": {
+   "gbp": null,
+   "text": "A community benefit fund is proposed, alongside skills, training and apprenticeships. No value has been published",
+   "k": "claimed",
+   "src": [
+    "dcr_water"
+   ]
+  },
+  "bio": {
+   "r": "caution",
+   "hl": "ILI names habitat measures over most of the site, but no figures have been published to show NPF4’s “demonstrably better state”.",
+   "items": [
+    [
+     "Most of the wider site would stay undeveloped",
+     "proposed",
+     "claimed",
+     [
+      "itb_cato",
+      "nat_cato"
+     ]
+    ],
+    [
+     "New woodland, wetland and wildflower meadow habitats, some shaped by local consultation",
+     "proposed",
+     "claimed",
+     [
+      "itb_cato",
+      "nat_cato"
+     ]
+    ],
+    [
+     "Auchtertool Linn Wildlife Site kept undeveloped and “enhanced” (the community council is concerned about future access)",
+     "proposed",
+     "claimed",
+     [
+      "nat_cato",
+      "rs_cato"
+     ]
+    ],
+    [
+     "Landscaping to help the buildings sit in their surroundings",
+     "proposed",
+     "claimed",
+     [
+      "ili_cons"
+     ]
+    ],
+    [
+     "Productive farmland taken out of food production (NFU Scotland’s concern)",
+     "loss",
+     "claimed",
+     [
+      "nfu"
+     ]
+    ],
+    [
+     "Remains of Hallyards/Camilla Castle could be removed, as they are not a designated site, per the application",
+     "loss",
+     "claimed",
+     [
+      "nat_cato"
+     ]
+    ],
+    [
+     "Scottish Planning Biodiversity Metric result, before and after",
+     "missing",
+     "unknown",
+     [
+      "ns_metric"
+     ]
+    ],
+    [
+     "Area of new habitat in hectares, and a long-term management and monitoring plan",
+     "missing",
+     "unknown",
+     []
+    ],
+    [
+     "Mitigation for noise, light and construction effects on wildlife",
+     "missing",
+     "unknown",
+     []
+    ]
+   ],
+   "dt": "As a major development now subject to EIA, Cato must meet NPF4 Policy 3(b): enhancement beyond mitigation, secured with long-term management. The EIA’s ecology chapter is where these figures should appear.",
+   "k": [
+    "claimed",
+    "observed",
+    "unknown"
+   ],
+   "src": [
+    "npf4",
+    "sg_dir"
+   ]
+  },
+  "extra": [
+   [
+    "Scale",
+    "Six buildings up to 35 m high; site reported as 60 ha and as over 170 acres (about 69 ha)",
+    "claimed",
+    [
+     "rs_cato",
+     "rs_cato2",
+     "tr_cato"
+    ]
+   ],
+   [
+    "Investment and jobs",
+    "About £5bn; around 120 permanent jobs at full build-out",
+    "claimed",
+    [
+     "dcr_cato",
+     "scn_cato"
+    ]
+   ],
+   [
+    "Objections",
+    "More than 1,200 by the close of consultation (July 2026); later reports say over 1,600. A separate petition passed 8,000 signatures",
+    "observed",
+    [
+     "dcr_obj",
+     "tr_cato"
+    ]
+   ],
+   [
+    "Backup generation",
+    "Not disclosed. APRS notes the 300 MW Larbert scheme needs 640 MW of backup generation",
+    "unknown",
+    []
+   ]
+  ]
+ }
+]

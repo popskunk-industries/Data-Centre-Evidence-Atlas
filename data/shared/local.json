@@ -1,0 +1,86 @@
+{
+ "ravenscraig": {
+  "primary": "CARFIN",
+  "gsp": "NEWARTHILL",
+  "zero": [
+   2037,
+   2036,
+   2037
+  ],
+  "decline": [
+   72,
+   76,
+   67
+  ]
+ },
+ "datavita-aigz": {
+  "primary": "NEWHOUSE",
+  "gsp": "NEWARTHILL",
+  "zero": [
+   2032,
+   2032,
+   2032
+  ],
+  "decline": [
+   72,
+   76,
+   67
+  ]
+ },
+ "dv1": {
+  "primary": "NEWHOUSE",
+  "gsp": "NEWARTHILL",
+  "zero": [
+   2032,
+   2032,
+   2032
+  ],
+  "decline": [
+   72,
+   76,
+   67
+  ]
+ },
+ "aurelius": {
+  "primary": "NEWHOUSE",
+  "gsp": "NEWARTHILL",
+  "zero": [
+   2032,
+   2032,
+   2032
+  ],
+  "decline": [
+   72,
+   76,
+   67
+  ]
+ },
+ "east-airdrie": {
+  "primary": "TOWERS ROAD",
+  "gsp": "NEWARTHILL",
+  "zero": [
+   2034,
+   2034,
+   2034
+  ],
+  "decline": [
+   72,
+   76,
+   67
+  ]
+ },
+ "cato": {
+  "primary": "BURNTISLAND",
+  "gsp": "GLENNISTON",
+  "zero": [
+   0,
+   0,
+   0
+  ],
+  "decline": [
+   89,
+   94,
+   84
+  ]
+ }
+}
