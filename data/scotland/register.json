@@ -5,10 +5,14 @@
   "dev": "Apatura",
   "mw": 550,
   "stage": "planning",
-  "note": "PAN done; awaiting applications. 550 MW shared across the two sites",
+  "note": "Full application validated 8 Dec 2026 and called in by the Scottish Government (previously: PAN done; awaiting applications). 550 MW shared across the two sites",
   "lat": 55.793,
   "lon": -3.945,
-  "atlas": "../north-lanarkshire/"
+  "atlas": "../north-lanarkshire/",
+  "src": [
+   "aprs_dec",
+   "stv_rav_ci"
+  ]
  },
  {
   "name": "Plains (Drumshangie)",
@@ -27,10 +31,15 @@
   "dev": "ILI Group",
   "mw": 400,
   "stage": "planning",
-  "note": "PAN done; EIA screening submitted",
+  "note": "PAN done; EIA screening request superseded by the Scottish Government’s September 2026 direction requiring EIA for data centres over 50 MW (previously: EIA screening submitted)",
   "lat": 55.835,
   "lon": -3.918,
-  "atlas": "../north-lanarkshire/"
+  "atlas": "../north-lanarkshire/",
+  "src": [
+   "aprs_dec",
+   "sg_interim",
+   "cs_tracker"
+  ]
  },
  {
   "name": "Chapelhall DV4, Lancaster Road",
@@ -38,10 +47,14 @@
   "dev": "DataVita / HFD Renewables NL",
   "mw": 112,
   "stage": "planning",
-  "note": "PAN done; awaiting application. DV4 100–125 MW (midpoint shown) of the AI Growth Zone’s 500 MW",
+  "note": "PPP lodged 3 Sept 2026, called in Dec 2026 (previously: PAN done; awaiting application). DV4 100–125 MW (midpoint shown) of the AI Growth Zone’s 500 MW",
   "lat": 55.8455,
   "lon": -3.943,
-  "atlas": "../north-lanarkshire/"
+  "atlas": "../north-lanarkshire/",
+  "src": [
+   "aprs_dec",
+   "stv_cato_ci"
+  ]
  },
  {
   "name": "Chapelhall DV6, South Lanridge Farm",
@@ -60,10 +73,17 @@
   "dev": "ILI Group",
   "mw": 600,
   "stage": "planning",
-  "note": "PPP submitted; Scottish Government requires EIA",
+  "note": "PPP submitted; Scottish Government requires EIA; EIA scoping report lodged 27 Nov 2026; called in by the Scottish Government, 8 Dec 2026",
   "lat": 56.098,
   "lon": -3.268,
-  "atlas": "../fife/"
+  "atlas": "../fife/",
+  "src": [
+   "aprs_dec",
+   "stv_cato_ci",
+   "ps_frame",
+   "aprs_cato",
+   "cs_tracker"
+  ]
  },
  {
   "name": "Larbert",
@@ -71,10 +91,15 @@
   "dev": "Apatura",
   "mw": 300,
   "stage": "planning",
-  "note": "Full application submitted; EIA required",
+  "note": "Full application submitted; EIA required; called in by the Scottish Government, Dec 2026",
   "lat": 56.035,
   "lon": -3.865,
-  "atlas": null
+  "atlas": null,
+  "src": [
+   "aprs_dec",
+   "stv_cato_ci",
+   "itb_pause"
+  ]
  },
  {
   "name": "Hurlford (Rufus)",
@@ -115,10 +140,14 @@
   "dev": "Slate Islands Development",
   "mw": 150,
   "stage": "planning",
-  "note": "PPP submitted; EIA not required (“may be 150 MW”)",
+  "note": "PPP submitted; EIA not required (“may be 150 MW”); called in by the Scottish Government, Dec 2026",
   "lat": 55.93,
   "lon": -4.795,
-  "atlas": null
+  "atlas": null,
+  "src": [
+   "aprs_dec",
+   "stv_cato_ci"
+  ]
  },
  {
   "name": "Bishopbriggs (Westerhill)",
@@ -214,10 +243,15 @@
   "dev": "NDA and CX Power",
   "mw": 1000,
   "stage": "planning",
-  "note": "PPP submitted; EIA required",
+  "note": "PPP submitted 28 Sept 2026; EIA required; comment periods closed Nov 2026; called in by the Scottish Government, Dec 2026",
   "lat": 54.997,
   "lon": -3.226,
-  "atlas": null
+  "atlas": null,
+  "src": [
+   "aprs_dec",
+   "stv_cato_ci",
+   "itv_cx"
+  ]
  },
  {
   "name": "Cockenzie",
