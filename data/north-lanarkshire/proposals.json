@@ -8,10 +8,12 @@
   "lat": 55.797,
   "lon": -3.94,
   "status": "planning",
-  "statusText": "Pre-application consultation from Aug 2025; application filed with the council",
+  "statusText": "Full application validated 8 Dec 2026 and called in for determination by the Scottish Government (previously: pre-application consultation from Aug 2025; application filed with the council)",
   "statusSrc": [
    "pan_rav",
-   "rs_pipe"
+   "rs_pipe",
+   "stv_rav_ci",
+   "aprs_dec"
   ],
   "mw": {
    "v": 550,
@@ -59,6 +61,14 @@
     [
      "stv_rav"
     ]
+   ],
+   [
+    "Backup generation",
+    "Application includes planning permission for 272 back-up diesel generators, as reported",
+    "observed",
+    [
+     "stv_rav_ci"
+    ]
    ]
   ]
  },
@@ -71,11 +81,13 @@
   "lat": 55.8455,
   "lon": -3.943,
   "status": "planning",
-  "statusText": "DV3 approved and under construction (due summer 2027); DV4 planning permission in principle lodged Sept 2026",
+  "statusText": "DV3 approved and under construction (due summer 2027); DV4 planning permission in principle lodged Sept 2026 and called in by the Scottish Government in Dec 2026",
   "statusSrc": [
    "npm_dv",
    "dcr_dv4",
-   "itb_dv4"
+   "itb_dv4",
+   "stv_cato_ci",
+   "aprs_dec"
   ],
   "mw": {
    "v": 500,
@@ -245,10 +257,12 @@
   "lat": 55.83459,
   "lon": -3.91809,
   "status": "planning",
-  "statusText": "Public exhibitions Oct–Nov 2025. Objectors report two applications submitted for farmland near Newhouse, which appears to be this site",
+  "statusText": "Public exhibitions Oct–Nov 2025. Objectors report two applications submitted for farmland near Newhouse, which appears to be this site. APRS (Dec 2026) lists its EIA screening request as superseded by the Scottish Government’s 50 MW EIA direction; no full application found",
   "statusSrc": [
    "pan_aur",
-   "pet_newhouse"
+   "pet_newhouse",
+   "aprs_dec",
+   "sg_interim"
   ],
   "mw": {
    "v": 400,

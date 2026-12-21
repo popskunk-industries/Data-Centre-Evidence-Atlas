@@ -134,5 +134,25 @@
  "neso_tec": {
   "t": "NESO: Transmission Entry Capacity (TEC) register (NESO Open Data Licence), refreshed weekly by this site",
   "u": "https://www.neso.energy/data-portal/transmission-entry-capacity-tec-register"
+ },
+ "stv_cato_ci": {
+  "t": "STV News: Decision on ‘mammoth’ AI data centre in Fife called in by Scottish Government (9 Dec 2026)",
+  "u": "https://news.stv.tv/east-central/decision-on-mammoth-ai-data-centre-in-fife-called-in-by-scottish-government"
+ },
+ "ps_frame": {
+  "t": "Project Scotland: Proposed measures expected to ‘significantly limit’ large data centre builds in Scotland; live large-scale applications called in (8 Dec 2026)",
+  "u": "https://projectscot.com/2026/12/proposed-measures-expected-to-significantly-limit-large-data-centre-builds-in-scotland/"
+ },
+ "sg_interim": {
+  "t": "Scottish Government: Data centres, interim planning guidance (8 Dec 2026)",
+  "u": "https://www.gov.scot/publications/scottish-government-interim-planning-guidance-data-centres/"
+ },
+ "aprs_cato": {
+  "t": "APRS: ILI Cato, Auchtertool (EIA scoping report 26/03161/SCO, 27 Nov 2026; call-in) (updated 14 Dec 2026)",
+  "u": "https://aprs.scot/auchtertool-dc/"
+ },
+ "cs_tracker": {
+  "t": "City Scope: Scotland data centre tracker, planning filings by council (updated 20 Dec 2026)",
+  "u": "https://www.city-scope.co.uk/data-centre-tracker"
  }
 }

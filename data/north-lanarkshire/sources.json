@@ -106,5 +106,25 @@
  "neso_tec": {
   "t": "NESO: Transmission Entry Capacity (TEC) register (NESO Open Data Licence), refreshed weekly by this site",
   "u": "https://www.neso.energy/data-portal/transmission-entry-capacity-tec-register"
+ },
+ "stv_rav_ci": {
+  "t": "STV News: New Ravenscraig data centre plans to be considered by Scottish ministers (10 Dec 2026)",
+  "u": "https://news.stv.tv/west-central/new-ravenscraig-data-centre-plans-to-be-considered-by-scottish-ministers"
+ },
+ "ps_frame": {
+  "t": "Project Scotland: Proposed measures expected to ‘significantly limit’ large data centre builds in Scotland; live large-scale applications called in (8 Dec 2026)",
+  "u": "https://projectscot.com/2026/12/proposed-measures-expected-to-significantly-limit-large-data-centre-builds-in-scotland/"
+ },
+ "stv_cato_ci": {
+  "t": "STV News: Decision on ‘mammoth’ AI data centre in Fife called in by Scottish Government (9 Dec 2026)",
+  "u": "https://news.stv.tv/east-central/decision-on-mammoth-ai-data-centre-in-fife-called-in-by-scottish-government"
+ },
+ "aprs_dec": {
+  "t": "APRS: Data centre map, hyperscale sites in Scotland (updated 14 Dec 2026)",
+  "u": "https://aprs.scot/data-centre-map/"
+ },
+ "sg_interim": {
+  "t": "Scottish Government: Data centres, interim planning guidance (8 Dec 2026)",
+  "u": "https://www.gov.scot/publications/scottish-government-interim-planning-guidance-data-centres/"
  }
 }
