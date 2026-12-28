@@ -92,11 +92,19 @@
   "u": "https://aprs.scot/auchtertool-dc/"
  },
  "cs_tracker": {
-  "t": "City Scope: Scotland data centre tracker, planning filings by council (updated 20 Dec 2026)",
+  "t": "City Scope: Scotland data centre tracker, planning filings by council (updated 27 Dec 2026)",
   "u": "https://www.city-scope.co.uk/data-centre-tracker"
  },
  "itb_pause": {
   "t": "IT Brief: Scotland orders pause on hyperscale AI data centres (17 Dec 2026)",
   "u": "https://itbrief.co.uk/story/scotland-orders-pause-on-hyperscale-ai-data-centres"
+ },
+ "sg_news": {
+  "t": "Scottish Government: Scotland’s National Data Centre Framework (news release, 8 Dec 2026)",
+  "u": "https://www.gov.scot/news/scotlands-national-data-centre-framework/"
+ },
+ "bbc_south": {
+  "t": "BBC News: Data centre developer calls for public feedback as plans take step forward (3 Nov 2026)",
+  "u": "https://www.bbc.com/news/articles/c6n04nwxqv9do"
  }
 }
