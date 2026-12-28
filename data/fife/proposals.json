@@ -8,7 +8,7 @@
   "lat": 56.098,
   "lon": -3.268,
   "status": "planning",
-  "statusText": "Planning permission in principle, application 26/01243/PPP, submitted 25 May 2026. Called in for determination by the Scottish Government on 8 December 2026, when it published interim planning guidance and a draft national data centre framework for consultation; no decision is expected before that six-month consultation ends. An EIA scoping report (26/03161/SCO) was lodged with Fife Council on 27 November 2026 (previously: Scottish Ministers directed in August 2026 that an Environmental Impact Assessment is required)",
+  "statusText": "Planning permission in principle, application 26/01243/PPP, submitted 25 May 2026. Called in by the Scottish Government on 8 December 2026 “for ministerial determination”, one of five live large-scale data centre applications called in that day, when it published interim planning guidance and a draft national data centre framework for consultation; no decision is expected before that six-month consultation ends. An EIA scoping report (26/03161/SCO) was lodged with Fife Council on 27 November 2026 (previously: Scottish Ministers directed in August 2026 that an Environmental Impact Assessment is required)",
   "statusSrc": [
    "nfu",
    "pet_ref",
@@ -18,7 +18,8 @@
    "ps_frame",
    "sg_interim",
    "aprs_cato",
-   "cs_tracker"
+   "cs_tracker",
+   "sg_news"
   ],
   "mw": {
    "v": 600,

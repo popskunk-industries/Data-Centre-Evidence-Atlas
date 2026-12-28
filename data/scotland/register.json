@@ -73,7 +73,7 @@
   "dev": "ILI Group",
   "mw": 600,
   "stage": "planning",
-  "note": "PPP submitted; Scottish Government requires EIA; EIA scoping report lodged 27 Nov 2026; called in by the Scottish Government, 8 Dec 2026",
+  "note": "PPP submitted; Scottish Government requires EIA; EIA scoping report lodged 27 Nov 2026; called in for ministerial determination, 8 Dec 2026",
   "lat": 56.098,
   "lon": -3.268,
   "atlas": "../fife/",
@@ -82,7 +82,8 @@
    "stv_cato_ci",
    "ps_frame",
    "aprs_cato",
-   "cs_tracker"
+   "cs_tracker",
+   "sg_news"
   ]
  },
  {
@@ -221,10 +222,14 @@
   "dev": "Sunlaws Development Co.",
   "mw": 225,
   "stage": "planning",
-  "note": "PAN done; EIA required; awaiting application",
+  "note": "Second PAN (26/01660/PAN) lodged Nov 2026, starting a new public consultation; developer says an application could follow early 2027 (previously: PAN done; EIA required; awaiting application)",
   "lat": 55.81,
   "lon": -2.47,
-  "atlas": null
+  "atlas": null,
+  "src": [
+   "bbc_south",
+   "cs_tracker"
+  ]
  },
  {
   "name": "Dunbar",
